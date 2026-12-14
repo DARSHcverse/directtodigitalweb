@@ -151,6 +151,12 @@ export async function POST(request: Request) {
 
   // The acknowledgement is best-effort: the enquiry is already captured, so a
   // failure here must not be shown to the visitor as a failed submission.
+  // Abuse guard: the form can name any address, so without this the site
+  // could be used to send repeated emails to a stranger. One thank-you per
+  // address per day; the in-memory limit above resets per server instance,
+  // the leads table does not. The lead is still stored and you're still alerted.
+  if (await recentlyWelcomed(lead.email)) return NextResponse.json({ ok: true });
+
   const welcome = customerWelcome(lead);
   await sendEmail({
     to: lead.email,
@@ -160,6 +166,25 @@ export async function POST(request: Request) {
   });
 
   return NextResponse.json({ ok: true });
+}
+
+/** True when this address already sent an enquiry in the last 24 hours
+ *  (the row just inserted counts as one). Fails open to "not welcomed"
+ *  only when the database is unavailable, so real enquirers still hear back. */
+async function recentlyWelcomed(email: string): Promise<boolean> {
+  if (!isDbConfigured()) return false;
+  try {
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const { count, error } = await serviceClient()
+      .from("leads")
+      .select("id", { count: "exact", head: true })
+      .ilike("email", email.replace(/[\\%_]/g, (c) => `\\${c}`))
+      .gte("created_at", since);
+    if (error) return false;
+    return (count ?? 0) > 1;
+  } catch {
+    return false;
+  }
 }
 
 /** The 0009 columns, null where the visitor left them blank. */
