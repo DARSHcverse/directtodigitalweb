@@ -846,3 +846,102 @@ form [data-glass] { --lg-behind: var(--color-surface); }
   .slide-confirm.working .sc-knob svg { animation: none !important; }
   [data-state="done"] .send-icon .s-done path { stroke-dashoffset: 0; }
 }
+
+/**
+ * Rolling numbers (DESIGN.md UI D). Every character sits in an equal-height
+ * cell so digits and symbols share one baseline.
+ */
+.odo-wrap { position: relative; }
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; vertical-align: text-bottom; line-height: 1.15; }
+.odo-d { display: inline-block; height: 1.15em; text-align: center; line-height: 1.15em; overflow: hidden; white-space: pre; }
+.odo-s { display: flex; flex-direction: column; align-items: center; transition: transform 0.9s cubic-bezier(0.2, 0.85, 0.25, 1.08); }
+.odo-s > span { height: 1.15em; }
+.odo-still { transition: none; }
+
+/**
+ * The admin's once-a-day opening: the navy sky with drifting amber and blue
+ * light, a glass card, and "slide to wake".
+ */
+.wake {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: radial-gradient(120% 90% at 50% 10%, #1c3d61 0%, #0f2a47 45%, #081726 100%);
+}
+
+.wake-sky { position: absolute; inset: 0; pointer-events: none; }
+.wake-sky i { position: absolute; border-radius: 50%; filter: blur(60px); animation: wake-drift 14s ease-in-out infinite alternate; }
+.wake-sky i:nth-child(1) { width: 46vmax; height: 46vmax; left: -12vmax; top: -10vmax; background: #3d6ea6; opacity: 0.55; }
+.wake-sky i:nth-child(2) { width: 38vmax; height: 38vmax; right: -10vmax; top: 20vh; background: #f5a623; opacity: 0.28; animation-duration: 18s; }
+.wake-sky i:nth-child(3) { width: 30vmax; height: 30vmax; left: 30vw; bottom: -14vmax; background: #9dbce3; opacity: 0.22; animation-duration: 22s; }
+@keyframes wake-drift { to { transform: translate(6vmax, 4vmax) scale(1.12); } }
+
+.wake-card {
+  position: relative;
+  width: min(440px, calc(100vw - 32px));
+  padding: 34px 28px 26px;
+  border-radius: 30px;
+  text-align: center;
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05));
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow: 0 30px 80px rgb(2 8 30 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  animation: wake-in 0.9s var(--ease-spring) both;
+}
+@keyframes wake-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+
+.wake-logo { display: block; margin: 0 auto; width: 88px; height: 88px; border-radius: 24px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.18); }
+.wake-time { margin-top: 18px; font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.wake-date { margin-top: 8px; font-size: 15px; color: rgb(255 255 255 / 0.78); }
+.wake-hi { margin: 22px 0 4px; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.wake-tag { margin: 0 0 24px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(255 226 176 / 0.9); }
+
+.wake .slide-confirm {
+  --tone: #f5a623;
+  width: 100%;
+  height: 56px;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.25), inset 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+.wake .slide-confirm .sc-knob {
+  width: 50px;
+  height: 50px;
+  color: #0f2a47;
+  background: radial-gradient(120% 90% at 30% 15%, rgb(255 255 255 / 0.9), transparent 55%), linear-gradient(#ffffff, #ffe2b0);
+}
+.wake .slide-confirm .sc-knob svg { width: 22px; height: 22px; }
+.wake .slide-confirm .sc-fill { width: calc(var(--x, 0px) + 56px); background: rgb(245 166 35 / 0.3); }
+.wake .slide-confirm .sc-label { color: #fff; padding-left: 50px; font-size: 15px; }
+
+.wake-ripple {
+  position: fixed;
+  z-index: 201;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(255 255 255 / 0) 55%, rgb(245 166 35 / 0.5) 68%, rgb(61 110 166 / 0.4) 76%, rgb(255 255 255 / 0) 80%);
+}
+
+/* The sky clears from the knob outward: a soft-edged hole that grows. */
+@property --wake-r { syntax: "<length>"; inherits: false; initial-value: -90px; }
+.wake.opening {
+  -webkit-mask-image: radial-gradient(circle at var(--wake-x) var(--wake-y), transparent var(--wake-r), #000 calc(var(--wake-r) + 90px));
+  mask-image: radial-gradient(circle at var(--wake-x) var(--wake-y), transparent var(--wake-r), #000 calc(var(--wake-r) + 90px));
+}
+
+@media (max-width: 860px) {
+  .wake-time { font-size: 56px; }
+  .wake-card { padding: 28px 20px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wake-sky i, .wake-card { animation: none !important; }
+  .odo-s { transition: none !important; }
+}

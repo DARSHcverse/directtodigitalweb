@@ -1,10 +1,14 @@
 import type { ReactNode } from "react";
+import { cookies } from "next/headers";
 import { signOut } from "@/app/(admin)/[adminPath]/actions";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AdminSearch } from "@/components/admin/AdminSearch";
 import { Brand, MobileTabs, QuickAdd, SidebarNav } from "@/components/admin/Sidebar";
 import { getNavCounts } from "@/lib/admin/badges";
 import type { NavKey } from "@/lib/admin/nav";
+import { WakeScreen } from "@/components/admin/WakeScreen";
+import { WAKE_COOKIE, londonDay } from "@/lib/admin/wake";
+import { site } from "@/lib/site";
 
 /**
  * The admin chrome. Desktop gets a navy rail and a working top bar; phones get
@@ -12,7 +16,7 @@ import type { NavKey } from "@/lib/admin/nav";
  *
  * Counts are handed over as a promise, so the page never waits for them.
  */
-export function AdminShell({
+export async function AdminShell({
   email,
   current,
   children,
@@ -22,9 +26,13 @@ export function AdminShell({
   children: ReactNode;
 }) {
   const counts = getNavCounts();
+  // Once a day per browser, the admin opens on "slide to wake".
+  const wakeDue = (await cookies()).get(WAKE_COOKIE)?.value !== londonDay();
 
   return (
-    <div className="flex min-h-dvh">
+    <>
+    {wakeDue ? <WakeScreen name={site.founder.split(" ")[0]!} tagline={site.tagline} /> : null}
+    <div className="flex min-h-dvh" data-wake-inert={wakeDue || undefined} inert={wakeDue || undefined}>
       <a
         href="#admin-main"
         className="sr-only z-50 rounded-md bg-navy px-3 py-1.5 text-sm text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
@@ -69,7 +77,8 @@ export function AdminShell({
 
         <main
           id="admin-main"
-          className="flex-1 px-4 pt-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:px-6 md:py-7 print:p-0"
+          tabIndex={-1}
+          className="flex-1 px-4 pt-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] outline-none md:px-6 md:py-7 print:p-0"
         >
           <div key={current} className="admin-enter mx-auto max-w-[1200px]">
             {children}
@@ -80,5 +89,6 @@ export function AdminShell({
       <QuickAdd variant="fab" />
       <MobileTabs current={current} counts={counts} />
     </div>
+    </>
   );
 }

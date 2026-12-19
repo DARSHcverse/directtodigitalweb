@@ -19,10 +19,13 @@ const RING = "M12 3a9 9 0 1 0 9 9";
 export function SlideToConfirm({
   label,
   tone = "navy",
+  workingLabel = "Working…",
   className,
 }: {
   label: string;
   tone?: "navy" | "danger";
+  /** Shown on the track once confirmed, while the action runs. */
+  workingLabel?: string;
   className?: string;
 }) {
   const track = useRef<HTMLDivElement>(null);
@@ -125,7 +128,7 @@ export function SlideToConfirm({
       style={{ "--x": `${x}px`, "--p": p.toFixed(3) } as CSSProperties}
     >
       <span className="sc-fill" />
-      <span className="sc-label">{working ? "Working…" : label}</span>
+      <span className="sc-label">{working ? workingLabel : label}</span>
       <button
         ref={knob}
         type="button"

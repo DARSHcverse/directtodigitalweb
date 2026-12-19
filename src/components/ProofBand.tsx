@@ -1,4 +1,5 @@
 import { Container } from "@/components/Container";
+import { Odometer } from "@/components/Odometer";
 
 /**
  * Sales argument as numbers.
@@ -35,7 +36,7 @@ export function ProofBand() {
           {stats.map((stat) => (
             <div key={stat.figure} className="px-2 py-10 sm:px-8">
               <p className="text-5xl font-bold tracking-display text-amber lg:text-6xl">
-                {stat.figure}
+                <Odometer value={stat.figure} />
               </p>
               <p className="mt-3 max-w-[300px] text-sm leading-relaxed text-white/80">
                 {stat.label}

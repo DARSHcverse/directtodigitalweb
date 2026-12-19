@@ -6,6 +6,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { tiers, tierGroups, formatFrom, adminExplainer } from "@/lib/pricing";
 import { cn } from "@/lib/cn";
+import { Odometer } from "@/components/Odometer";
 
 export const metadata: Metadata = pageMetadata({
   title: "Website and App Prices UK: Fixed Price from £800",
@@ -81,7 +82,7 @@ export default function PricingPage() {
                       <p className="mt-6 flex items-baseline gap-2">
                         <span className="text-sm text-muted">from</span>
                         <span className="text-4xl font-bold">
-                          {formatFrom(tier.from)}
+                          <Odometer value={formatFrom(tier.from)} />
                         </span>
                       </p>
                       <p className="mt-2 text-sm text-muted">{tier.bestFor}</p>

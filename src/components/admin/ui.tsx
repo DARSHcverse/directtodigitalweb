@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { Odometer } from "@/components/Odometer";
 
 /**
  * Shared admin building blocks.
@@ -238,7 +239,7 @@ export function StatTile({
           tone === "navy" && "text-navy-text",
         )}
       >
-        {value}
+        <Odometer value={value} id={`tile-${label}`} mode="mount" />
       </p>
     </div>
   );
