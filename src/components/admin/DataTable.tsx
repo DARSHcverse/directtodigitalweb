@@ -167,7 +167,6 @@ export function DataTable<T>({
                         type="checkbox"
                         checked={col.getIsVisible()}
                         onChange={col.getToggleVisibilityHandler()}
-                        className="accent-navy"
                       />
                       {typeof col.columnDef.header === "string"
                         ? col.columnDef.header

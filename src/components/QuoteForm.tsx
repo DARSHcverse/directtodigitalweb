@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Button } from "@/components/Button";
 import {
   ChoiceGroup,
   Field,
@@ -14,6 +13,7 @@ import {
   Input,
   Textarea,
 } from "@/components/Form";
+import { SendButton } from "@/components/SendButton";
 import { useLeadForm } from "@/lib/useLeadForm";
 import { SuccessOverlay } from "@/components/SuccessOverlay";
 import { budgetBands, projectTypes, timelineOptions } from "@/lib/site";
@@ -269,9 +269,7 @@ export function QuoteForm() {
           </FormSection>
 
           <div className="grid gap-3 border-t border-edge pt-6">
-            <Button type="submit" variant="primary" disabled={status.loading}>
-              {status.loading ? "Sending…" : "Get my fixed quote"}
-            </Button>
+            <SendButton state={status.phase} failCount={status.fails} label="Get my fixed quote" />
             {/* Says what happens next. The old form ended on a bare button,
                 which left the obvious question unanswered at the exact moment
                 someone decides whether to press it. */}

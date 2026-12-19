@@ -148,7 +148,7 @@ export function SettingsForm({ settings }: { settings: BusinessSettings }) {
             name="vat_registered"
             checked={vatRegistered}
             onChange={(e) => setVatRegistered(e.target.checked)}
-            className="h-4 w-4"
+            className="switch"
           />
           <span className="text-sm font-medium text-ink">
             Registered for VAT

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
+import { SlideToConfirm } from "@/components/admin/SlideToConfirm";
 
 function CompactSubmit() {
   const { pending } = useFormStatus();
@@ -12,19 +13,6 @@ function CompactSubmit() {
       className="min-h-11 px-1 text-sm font-bold text-danger transition hover:underline disabled:opacity-60"
     >
       {pending ? "…" : "Yes"}
-    </button>
-  );
-}
-
-function Submit({ label }: { label: string }) {
-  const { pending } = useFormStatus();
-  return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="rounded-md bg-danger px-4 py-2 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
-    >
-      {pending ? "Deleting…" : label}
     </button>
   );
 }
@@ -108,14 +96,15 @@ export function DeleteButton({
         {consequence ? `${consequence} ` : ""}This cannot be undone.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <form action={action}>
+        <form action={action} className="w-full sm:w-72">
           <input type="hidden" name="id" value={id} />
-          <Submit label={label} />
+          {/* There is no undo, so it takes a deliberate slide. */}
+          <SlideToConfirm label={`Slide to ${label.toLowerCase()}`} tone="danger" />
         </form>
         <button
           type="button"
           onClick={() => setConfirming(false)}
-          className="rounded-md border border-edge px-4 py-2 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text"
+          className="min-h-11 rounded-full border border-edge-strong bg-surface px-4 text-sm font-bold text-muted shadow-sm transition hover:bg-surface-2 hover:text-navy-text"
         >
           Cancel
         </button>

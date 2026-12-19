@@ -20,6 +20,7 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { InvoiceForm } from "@/components/admin/InvoiceForm";
 import { InvoiceDocument } from "@/components/admin/InvoiceDocument";
 import { PrintButton } from "@/components/admin/PrintButton";
+import { SlideToConfirm } from "@/components/admin/SlideToConfirm";
 
 export default async function InvoiceDetailPage({
   params,
@@ -69,14 +70,11 @@ export default async function InvoiceDetailPage({
 
             <div className="flex flex-wrap gap-2">
               {isDraft && missing.length === 0 ? (
-                <form action={issueInvoice}>
+                <form action={issueInvoice} className="w-full sm:w-72">
                   <input type="hidden" name="id" value={invoice.id} />
-                  <button
-                    type="submit"
-                    className="bg-amber rounded-md px-5 py-2.5 text-sm font-bold text-on-amber transition hover:bg-amber-deep"
-                  >
-                    Issue invoice
-                  </button>
+                  {/* Issuing numbers the invoice and emails the client, so it
+                      takes a deliberate slide rather than a click. */}
+                  <SlideToConfirm label="Slide to issue invoice" />
                 </form>
               ) : null}
 

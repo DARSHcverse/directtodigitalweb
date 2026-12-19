@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Button } from "@/components/Button";
 import {
   Field,
   FormShell,
@@ -11,6 +10,7 @@ import {
   Input,
   Textarea,
 } from "@/components/Form";
+import { SendButton } from "@/components/SendButton";
 import { useLeadForm } from "@/lib/useLeadForm";
 import { SuccessOverlay } from "@/components/SuccessOverlay";
 
@@ -87,9 +87,7 @@ export function ContactForm() {
           />
         </Field>
         <PrivacyNotice />
-        <Button type="submit" variant="primary" disabled={status.loading}>
-          {status.loading ? "Sending…" : "Send Message"}
-        </Button>
+        <SendButton state={status.phase} failCount={status.fails} label="Send Message" />
         <FormStatus error={status.error} />
       </FormShell>
       </div>

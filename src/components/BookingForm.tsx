@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Button } from "@/components/Button";
 import {
   ChoiceGroup,
   Field,
@@ -13,6 +12,7 @@ import {
   Input,
   Textarea,
 } from "@/components/Form";
+import { SendButton } from "@/components/SendButton";
 import { useLeadForm } from "@/lib/useLeadForm";
 import { SuccessOverlay } from "@/components/SuccessOverlay";
 import { CALL_DAYS, CALL_METHODS, CALL_TIMES } from "@/lib/lead";
@@ -187,9 +187,7 @@ export function BookingForm() {
           </FormSection>
 
           <div className="grid gap-3 border-t border-edge pt-6">
-            <Button type="submit" variant="primary" disabled={status.loading}>
-              {status.loading ? "Sending…" : "Request a call"}
-            </Button>
+            <SendButton state={status.phase} failCount={status.fails} label="Request a call" />
             <p className="text-center text-sm text-muted">
               Free and no obligation. Rather ring now?{" "}
               <a
