@@ -106,7 +106,7 @@ export function NavBar() {
               beside five links, the theme switch and two buttons. */}
           <a
             href={telHref}
-            className="ml-2 hidden px-1 py-2 text-sm font-bold whitespace-nowrap text-navy-text no-underline transition hover:text-amber-deep xl:inline"
+            className="ml-2 hidden px-1 py-2 text-sm font-bold whitespace-nowrap text-navy-text no-underline transition hover:text-amber-ink xl:inline"
           >
             {site.phone.display}
           </a>

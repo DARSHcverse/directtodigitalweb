@@ -9,7 +9,7 @@ export function PortalHeader({ businessName }: { businessName: string }) {
       <div className="mx-auto flex w-[94%] max-w-[1000px] flex-wrap items-center justify-between gap-4 py-4">
         <Link href="/portal" className="no-underline">
           <p className="text-lg font-bold text-navy-text">
-            Trade Web <span className="text-amber-deep">Co.</span>
+            Trade Web <span className="text-amber-ink">Co.</span>
           </p>
           <p className="text-xs text-muted">{businessName}</p>
         </Link>

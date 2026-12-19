@@ -79,7 +79,7 @@ export function LeadsTable({ leads }: { leads: Lead[] }) {
           <div className="min-w-0">
             <Link
               href={adminPath(`leads/${row.original.id}`)}
-              className="block truncate font-semibold text-navy-text no-underline hover:text-amber-deep"
+              className="block truncate font-semibold text-navy-text no-underline hover:text-amber-ink"
             >
               {row.original.name}
             </Link>
@@ -143,7 +143,7 @@ export function LeadsTable({ leads }: { leads: Lead[] }) {
           row.original.phone ? (
             <a
               href={`tel:${row.original.phone}`}
-              className="whitespace-nowrap text-navy-text no-underline hover:text-amber-deep"
+              className="whitespace-nowrap text-navy-text no-underline hover:text-amber-ink"
             >
               {row.original.phone}
             </a>
@@ -172,7 +172,7 @@ export function LeadsTable({ leads }: { leads: Lead[] }) {
                   ? adminPath(`clients/${row.original.client_id}`)
                   : `${adminPath("clients/new")}?lead=${row.original.id}`
               }
-              className="text-sm font-bold text-navy-text no-underline hover:text-amber-deep"
+              className="text-sm font-bold text-navy-text no-underline hover:text-amber-ink"
             >
               {row.original.client_id ? "View client" : "Convert"} →
             </Link>

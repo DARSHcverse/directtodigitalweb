@@ -117,7 +117,7 @@ export function SuccessOverlay({
                 "You get a straight answer within one working day",
               ].map((step, i) => (
                 <li key={step} className="flex gap-3">
-                  <span className="font-bold text-amber-deep">{i + 1}</span>
+                  <span className="font-bold text-amber-ink">{i + 1}</span>
                   <span>{step}</span>
                 </li>
               ))}

@@ -168,7 +168,7 @@ export default async function DashboardPage({
       <section aria-labelledby="active-work" className="mt-7">
         <div className="mb-3 flex items-end justify-between gap-3">
           <h2 id="active-work" className="text-xl font-extrabold text-navy-text">Active work</h2>
-          <Link href={adminPath("projects")} className="inline-flex min-h-11 items-center text-sm font-bold text-navy-text no-underline hover:text-amber-deep">
+          <Link href={adminPath("projects")} className="inline-flex min-h-11 items-center text-sm font-bold text-navy-text no-underline hover:text-amber-ink">
             All projects →
           </Link>
         </div>

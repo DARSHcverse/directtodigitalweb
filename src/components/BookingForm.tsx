@@ -192,7 +192,7 @@ export function BookingForm() {
               Free and no obligation. Rather ring now?{" "}
               <a
                 href={`tel:${site.phone.e164}`}
-                className="font-semibold text-navy-text hover:text-amber-deep"
+                className="font-semibold text-navy-text hover:text-amber-ink"
               >
                 {site.phone.display}
               </a>

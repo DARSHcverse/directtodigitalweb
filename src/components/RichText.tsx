@@ -20,7 +20,7 @@ export function RichText({ text }: { text: string }) {
       parts.push(<strong key={key++} className="font-bold text-navy-text">{match[1]}</strong>);
     } else {
       const href = match[3]!;
-      const cls = "font-semibold text-navy-text underline underline-offset-2 hover:text-amber-deep";
+      const cls = "font-semibold text-navy-text underline underline-offset-2 hover:text-amber-ink";
       parts.push(
         /^https?:\/\//.test(href) ? (
           <a key={key++} href={href} target="_blank" rel="noreferrer noopener" className={cls}>

@@ -125,7 +125,7 @@ export default async function ProjectDetailPage({
                   href={project.live_url}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="text-sm font-semibold text-navy-text hover:text-amber-deep"
+                  className="text-sm font-semibold text-navy-text hover:text-amber-ink"
                 >
                   {project.live_url} ↗
                 </a>

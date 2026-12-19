@@ -86,7 +86,7 @@ export function ProjectCard({
                 href={project.url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-amber-deep no-underline hover:underline"
+                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-amber-ink no-underline hover:underline"
               >
                 Visit live site
                 <span aria-hidden="true">↗</span>

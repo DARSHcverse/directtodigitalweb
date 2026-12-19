@@ -101,7 +101,7 @@ export default function PricingPage() {
                           <li key={feature} className="flex gap-3">
                             <span
                               aria-hidden="true"
-                              className="text-amber-deep"
+                              className="text-amber-ink"
                             >
                               ✓
                             </span>

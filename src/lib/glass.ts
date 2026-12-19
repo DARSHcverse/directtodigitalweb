@@ -117,24 +117,88 @@ let gl: WebGL2RenderingContext | null = null;
 let glCanvas: HTMLCanvasElement | null = null;
 const U = {} as Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
 
-function initGL(): boolean {
+// Hand the main thread back between setup steps, so a tap during start-up is
+// never stuck behind context creation or shader compilation.
+const yieldTask = () => new Promise<void>((r) => setTimeout(r, 0));
+
+const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+
+/**
+ * Ask a worker which renderer this device has. Starting the first GPU context
+ * can block for over half a second where there is no usable GPU; in a worker
+ * that wait never touches the page. Resolves null when it cannot tell.
+ */
+function probeRenderer(): Promise<string | null> {
+  if (typeof OffscreenCanvas === "undefined" || typeof Worker === "undefined") return Promise.resolve(null);
+  return new Promise((resolve) => {
+    try {
+      const src = `onmessage=()=>{let n="none";try{const g=new OffscreenCanvas(1,1).getContext("webgl2");if(g){const d=g.getExtension("WEBGL_debug_renderer_info");n=String(g.getParameter(d?d.UNMASKED_RENDERER_WEBGL:g.RENDERER));const l=g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}}catch(e){}postMessage(n)}`;
+      const url = URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
+      const w = new Worker(url);
+      let settled = false;
+      const done = (v: string | null) => {
+        if (settled) return;
+        settled = true;
+        w.terminate();
+        URL.revokeObjectURL(url);
+        resolve(v);
+      };
+      w.onmessage = (e) => done(String(e.data));
+      w.onerror = () => done(null);
+      setTimeout(() => done(null), 4000);
+      w.postMessage(0);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function initGL(): Promise<boolean> {
+  const probed = await probeRenderer();
+  if (probed === "none" || (probed && SOFTWARE.test(probed))) return false;
+  await yieldTask();
   glCanvas = document.createElement("canvas");
   glCanvas.width = glCanvas.height = 8;
   gl = glCanvas.getContext("webgl2", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false, alpha: true });
   if (!gl) return false;
   const g = gl;
+  // A software renderer (no usable GPU) draws every frame on the CPU and
+  // compiles shaders slowly on the main thread: keep the flat look there.
+  const dbg = g.getExtension("WEBGL_debug_renderer_info");
+  const renderer = String(g.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : g.RENDERER));
+  if (SOFTWARE.test(renderer)) {
+    g.getExtension("WEBGL_lose_context")?.loseContext();
+    gl = null;
+    return false;
+  }
+  await yieldTask();
   const sh = (type: number, src: string) => {
     const s = g.createShader(type)!;
     g.shaderSource(s, src);
     g.compileShader(s);
-    if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s) ?? "shader");
     return s;
   };
+  const vs = sh(g.VERTEX_SHADER, VERT);
+  const fs = sh(g.FRAGMENT_SHADER, FRAG);
   const prog = g.createProgram();
-  g.attachShader(prog, sh(g.VERTEX_SHADER, VERT));
-  g.attachShader(prog, sh(g.FRAGMENT_SHADER, FRAG));
+  g.attachShader(prog, vs);
+  g.attachShader(prog, fs);
   g.linkProgram(prog);
-  if (!g.getProgramParameter(prog, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(prog) ?? "link");
+  // Reading LINK_STATUS straight away blocks until the driver has compiled
+  // everything. Where the browser compiles in the background, wait for it.
+  const par = g.getExtension("KHR_parallel_shader_compile");
+  if (par) {
+    const until = performance.now() + 5000;
+    while (!g.getProgramParameter(prog, par.COMPLETION_STATUS_KHR)) {
+      if (g.isContextLost() || performance.now() > until) return false;
+      await new Promise((r) => setTimeout(r, 16));
+    }
+  } else {
+    await yieldTask();
+  }
+  if (!g.getProgramParameter(prog, g.LINK_STATUS)) {
+    throw new Error(g.getShaderInfoLog(vs) || g.getShaderInfoLog(fs) || g.getProgramInfoLog(prog) || "link");
+  }
   g.useProgram(prog);
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
   g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
@@ -361,15 +425,28 @@ const live = new WeakSet<HTMLElement>();
 const uaData = (navigator as Navigator & { userAgentData?: { brands?: { brand: string }[] } }).userAgentData;
 const chromium = !!uaData?.brands?.some((b) => /Chromium/.test(b.brand));
 
-/** R and G hold how far to bend each pixel: strongest at the rim, none in the middle. */
-function displacementMap(w: number, h: number, r: number, bevel: number): string {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
-  const x2 = c.getContext("2d")!;
-  const img = x2.createImageData(w, h);
-  const d = img.data;
+/**
+ * R and G hold how far to bend each pixel: strongest at the rim, none in the
+ * middle. Written straight into a 24-bit BMP rather than through a canvas:
+ * the first canvas draw on a phone without a usable GPU can block for a
+ * third of a second, and this needs no encoder at all.
+ */
+function displacementMap(w: number, h: number, r: number, bevel: number): Blob {
+  const row = (w * 3 + 3) & ~3;
+  const buf = new ArrayBuffer(54 + row * h);
+  const v = new DataView(buf);
+  v.setUint16(0, 0x4d42, true); // "BM"
+  v.setUint32(2, buf.byteLength, true);
+  v.setUint32(10, 54, true); // pixel data offset
+  v.setUint32(14, 40, true); // BITMAPINFOHEADER
+  v.setInt32(18, w, true);
+  v.setInt32(22, h, true); // positive: rows run bottom to top
+  v.setUint16(26, 1, true);
+  v.setUint16(28, 24, true);
+  v.setUint32(34, row * h, true);
+  const d = new Uint8Array(buf);
   for (let y = 0; y < h; y++) {
+    const base = 54 + (h - 1 - y) * row;
     for (let x = 0; x < w; x++) {
       const px = x + 0.5 - w / 2;
       const py = y + 0.5 - h / 2;
@@ -386,15 +463,13 @@ function displacementMap(w: number, h: number, r: number, bevel: number): string
         ny = (Math.sign(py) * qy) / l;
       } else if (qx > qy) nx = Math.sign(px);
       else ny = Math.sign(py);
-      const i = (y * w + x) * 4;
-      d[i] = 128 - nx * strength * 127;
-      d[i + 1] = 128 - ny * strength * 127;
-      d[i + 2] = 128;
-      d[i + 3] = 255;
+      const i = base + x * 3; // BMP stores blue, green, red
+      d[i] = 128;
+      d[i + 1] = Math.round(128 - ny * strength * 127);
+      d[i + 2] = Math.round(128 - nx * strength * 127);
     }
   }
-  x2.putImageData(img, 0, 0);
-  return c.toDataURL();
+  return new Blob([buf], { type: "image/bmp" });
 }
 
 function liquid(el: HTMLElement, depth: number) {
@@ -435,6 +510,7 @@ function liquid(el: HTMLElement, depth: number) {
   f.append(img, disp);
   defs.append(f);
   let key = "";
+  let href = "";
   const update = () => {
     publish();
     const w = Math.round(el.clientWidth);
@@ -443,10 +519,11 @@ function liquid(el: HTMLElement, depth: number) {
     key = `${w}x${h}`;
     const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, Math.min(w, h) / 2);
     const s = Math.min(1, 640 / Math.max(w, h)); // a small map, stretched: cheap to build
-    img.setAttribute(
-      "href",
+    if (href) URL.revokeObjectURL(href);
+    href = URL.createObjectURL(
       displacementMap(Math.max(8, Math.round(w * s)), Math.max(8, Math.round(h * s)), r * s, Math.max(10, Math.min(w, h) * 0.45) * s),
     );
+    img.setAttribute("href", href);
     for (const a of ["x", "y"]) {
       img.setAttribute(a, "0");
       f.setAttribute(a, "0");
@@ -475,15 +552,20 @@ let started = false;
 export function startGlass() {
   if (started) return;
   started = true;
-  try {
-    enabled = initGL();
-  } catch (e) {
-    enabled = false;
-    console.warn("Glass: WebGL2 unavailable, using the flat look.", e);
-  }
-  if (enabled) root.classList.add("lg");
   if (chromium) root.classList.add("lg-chromium");
+  // Refraction needs no WebGL, so it starts now; skins wait for the GPU.
   scan(document);
+  initGL()
+    .catch((e) => {
+      console.warn("Glass: WebGL2 unavailable, using the flat look.", e);
+      return false;
+    })
+    .then((ok) => {
+      enabled = ok;
+      if (!ok) return;
+      root.classList.add("lg");
+      document.querySelectorAll<HTMLElement>("[data-glass]").forEach(skin);
+    });
   // React mounts and unmounts glass elements as people navigate.
   new MutationObserver((records) => {
     for (const r of records) {

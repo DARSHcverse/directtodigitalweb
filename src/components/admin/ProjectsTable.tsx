@@ -37,7 +37,7 @@ export function ProjectsTable({ projects }: { projects: ProjectWithClient[] }) {
         cell: ({ row }) => (
           <Link
             href={adminPath(`projects/${row.original.id}`)}
-            className="font-semibold text-navy-text no-underline hover:text-amber-deep"
+            className="font-semibold text-navy-text no-underline hover:text-amber-ink"
           >
             {row.original.title}
           </Link>
@@ -78,7 +78,7 @@ export function ProjectsTable({ projects }: { projects: ProjectWithClient[] }) {
         header: "Waiting on",
         cell: ({ row }) =>
           row.original.awaiting_client ? (
-            <span className="text-amber-deep">{row.original.awaiting_client}</span>
+            <span className="text-amber-ink">{row.original.awaiting_client}</span>
           ) : (
             <span className="text-muted">—</span>
           ),
@@ -143,7 +143,7 @@ export function ProjectsTable({ projects }: { projects: ProjectWithClient[] }) {
               : ""}
           </p>
           {p.awaiting_client ? (
-            <p className="mt-2 text-sm text-amber-deep">
+            <p className="mt-2 text-sm text-amber-ink">
               Waiting on client: {p.awaiting_client}
             </p>
           ) : null}

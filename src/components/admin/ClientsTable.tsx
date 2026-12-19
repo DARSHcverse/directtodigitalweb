@@ -19,7 +19,7 @@ export function ClientsTable({ clients }: { clients: ClientWithCounts[] }) {
         cell: ({ row }) => (
           <Link
             href={adminPath(`clients/${row.original.id}`)}
-            className="font-semibold text-navy-text no-underline hover:text-amber-deep"
+            className="font-semibold text-navy-text no-underline hover:text-amber-ink"
           >
             {row.original.business_name}
           </Link>

@@ -14,7 +14,7 @@ export function Testimonials() {
             key={item.author}
             className="mb-6 break-inside-avoid rounded-lg border border-edge bg-surface p-8 shadow-sm"
           >
-            <span aria-hidden="true" className="text-4xl leading-none text-amber-deep">
+            <span aria-hidden="true" className="text-4xl leading-none text-amber-ink">
               &ldquo;
             </span>
             <blockquote className="mt-2 text-lg leading-relaxed">

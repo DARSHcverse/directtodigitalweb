@@ -158,7 +158,7 @@ export default async function LandingPage({
                   key={point}
                   className="flex gap-3 border-l-4 border-amber bg-surface px-5 py-4"
                 >
-                  <span aria-hidden="true" className="text-amber-deep">
+                  <span aria-hidden="true" className="text-amber-ink">
                     —
                   </span>
                   <span className="text-muted">{point}</span>
@@ -215,7 +215,7 @@ export default async function LandingPage({
                 Comparing prices first? Read:{" "}
                 <Link
                   href={`/guides/${guide.slug}`}
-                  className="font-semibold text-navy-text underline underline-offset-2 hover:text-amber-deep"
+                  className="font-semibold text-navy-text underline underline-offset-2 hover:text-amber-ink"
                 >
                   {guide.title}
                 </Link>
@@ -242,7 +242,7 @@ export default async function LandingPage({
                   </p>
                 ))}
                 {section.bullets ? (
-                  <ul className="mb-4 grid list-disc gap-2 pl-6 text-lg leading-relaxed text-ink marker:text-amber-deep">
+                  <ul className="mb-4 grid list-disc gap-2 pl-6 text-lg leading-relaxed text-ink marker:text-amber-ink">
                     {section.bullets.map((b) => (
                       <li key={b.slice(0, 40)}>
                         <RichText text={b} />
@@ -273,7 +273,7 @@ export default async function LandingPage({
               <div className="mt-8">
                 <Link
                   href="/work"
-                  className="text-sm font-semibold text-amber-deep no-underline hover:underline"
+                  className="text-sm font-semibold text-amber-ink no-underline hover:underline"
                 >
                   See all work →
                 </Link>
@@ -299,7 +299,7 @@ export default async function LandingPage({
                       {faq.question}
                       <span
                         aria-hidden="true"
-                        className="shrink-0 text-amber-deep transition-transform duration-300 group-open:rotate-45"
+                        className="shrink-0 text-amber-ink transition-transform duration-300 group-open:rotate-45"
                       >
                         +
                       </span>

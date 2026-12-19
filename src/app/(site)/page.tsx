@@ -146,7 +146,7 @@ export default function HomePage() {
                 key={path.label}
                 className="sweep flex flex-col rounded-lg border border-edge bg-surface p-7 shadow-sm"
               >
-                <p className="font-mono text-sm text-amber-deep">
+                <p className="font-mono text-sm text-amber-ink">
                   {String(i + 1).padStart(2, "0")} / {path.label}
                 </p>
                 <h3 className="mt-12 text-4xl leading-none font-extrabold tracking-display text-navy-text">
@@ -196,7 +196,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/pricing"
-              className="text-sm font-bold text-navy-text hover:text-amber-deep"
+              className="text-sm font-bold text-navy-text hover:text-amber-ink"
             >
               See all prices →
             </Link>
@@ -218,7 +218,7 @@ export default function HomePage() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="text-amber-deep transition group-hover:translate-x-1"
+                    className="text-amber-ink transition group-hover:translate-x-1"
                   >
                     →
                   </span>

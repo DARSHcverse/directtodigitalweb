@@ -149,7 +149,7 @@ export default function AppsPage() {
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-2xl font-bold text-navy-text">{service.name}</h3>
-                  <p className="font-bold text-amber-deep">
+                  <p className="font-bold text-amber-ink">
                     From {formatFrom(service.from)}
                   </p>
                 </div>
@@ -157,7 +157,7 @@ export default function AppsPage() {
                 <ul className="mt-6 grid gap-2.5 text-sm">
                   {service.includes.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <span aria-hidden="true" className="text-amber-deep">
+                      <span aria-hidden="true" className="text-amber-ink">
                         ✓
                       </span>
                       <span className="text-muted">{item}</span>

@@ -14,6 +14,9 @@
   --color-navy-soft: #1c3d61;
   --color-amber: #f5a623;
   --color-amber-deep: #d98b0f;
+  /* Amber for text and small marks on light surfaces: 5.3:1 on white.
+     amber-deep stays the hover fill behind dark labels. */
+  --color-amber-ink: #9c5c00;
 
   --color-bg: #f7f7f8;
   --color-surface: #ffffff;
@@ -141,6 +144,7 @@
     /* Amber holds its hue but sheds a little glare against a dark field. */
     --color-amber: #e9a235;
     --color-amber-deep: #f2b457;
+    --color-amber-ink: #f2b457;
 
     /* Status colours lighten to keep AA contrast on the dark surface. */
     --color-success: #2f9e74;
@@ -171,6 +175,7 @@
   --color-navy-text: #9dbce3;
   --color-amber: #e9a235;
   --color-amber-deep: #f2b457;
+  --color-amber-ink: #f2b457;
   --color-success: #2f9e74;
   --color-danger: #e05a60;
 }
@@ -179,6 +184,16 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light dark;
+    /* Keep focused items and anchor targets clear of the sticky header and,
+       on phones, the fixed contact bar (WCAG 2.4.11 focus not obscured). */
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom) + 1rem);
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-bottom: 1rem;
+    }
   }
 
   body {
@@ -239,6 +254,7 @@
     --color-navy-text: #ffffff;
     --color-amber: #f5a623;
     --color-amber-deep: #f5a623;
+    --color-amber-ink: #f5a623;
     background-color: #0f2a47;
     color: #ffffff;
   }
@@ -285,6 +301,7 @@
       --color-navy-text: #081726;
       --color-muted: #081726;
       --color-amber-deep: #081726;
+      --color-amber-ink: #081726;
       --color-edge: rgb(8 23 38 / 0.25);
       border-color: #f5a623;
     }

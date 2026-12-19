@@ -51,7 +51,7 @@ export function List({
   ordered?: boolean;
   children: ReactNode;
 }) {
-  const cls = "mb-5 grid gap-2 pl-6 text-lg leading-relaxed text-ink marker:text-amber-deep";
+  const cls = "mb-5 grid gap-2 pl-6 text-lg leading-relaxed text-ink marker:text-amber-ink";
   return ordered ? (
     <ol className={`list-decimal ${cls}`}>{children}</ol>
   ) : (
@@ -67,14 +67,14 @@ export function A({ href, children }: { href: string; children: ReactNode }) {
       href={href}
       target="_blank"
       rel="noreferrer noopener"
-      className="font-semibold text-navy-text underline underline-offset-2 hover:text-amber-deep"
+      className="font-semibold text-navy-text underline underline-offset-2 hover:text-amber-ink"
     >
       {children}
     </a>
   ) : (
     <Link
       href={href}
-      className="font-semibold text-navy-text underline underline-offset-2 hover:text-amber-deep"
+      className="font-semibold text-navy-text underline underline-offset-2 hover:text-amber-ink"
     >
       {children}
     </Link>
@@ -95,7 +95,13 @@ export function Table({
   rows: ReactNode[][];
 }) {
   return (
-    <div className="mb-6 overflow-x-auto rounded-lg border border-edge">
+    // Focusable so keyboard users can scroll it sideways on a phone.
+    <div
+      role="region"
+      aria-label={caption}
+      tabIndex={0}
+      className="mb-6 overflow-x-auto rounded-lg border border-edge focus-visible:ring-3 focus-visible:ring-accent-ring"
+    >
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-bg">

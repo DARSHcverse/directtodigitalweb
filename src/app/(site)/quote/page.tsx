@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Container, SectionLabel } from "@/components/Container";
 import { QuoteForm } from "@/components/QuoteForm";
 import { JsonLd } from "@/components/JsonLd";
@@ -54,11 +53,7 @@ export default function QuotePage() {
 
       <section className="py-14">
         <Container>
-          {/* QuoteForm reads ?trade= to pre-select the trade. Without a
-              boundary that would opt the whole page out of static rendering. */}
-          <Suspense>
-            <QuoteForm />
-          </Suspense>
+          <QuoteForm />
         </Container>
       </section>
     </>

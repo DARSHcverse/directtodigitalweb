@@ -125,7 +125,7 @@ export default async function PortalProjectPage({
                 href={project.live_url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="font-bold text-navy-text hover:text-amber-deep"
+                className="font-bold text-navy-text hover:text-amber-ink"
               >
                 View your live site ↗
               </a>

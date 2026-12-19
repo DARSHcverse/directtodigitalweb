@@ -94,7 +94,7 @@ export function PrivacyNotice() {
     <p className="text-sm leading-relaxed text-muted">
       Your details are used only to reply to this enquiry. No marketing, no
       mailing list, no sharing.{" "}
-      <Link href="/privacy" className="font-semibold text-navy-text hover:text-amber-deep">
+      <Link href="/privacy" className="font-semibold text-navy-text hover:text-amber-ink">
         Privacy policy
       </Link>
       .
@@ -181,12 +181,12 @@ export function ChoiceGroup({
             <label
               key={o.value}
               className={cn(
-                "flex cursor-pointer flex-col justify-center rounded-lg border px-4 py-3 transition",
+                "relative flex cursor-pointer flex-col justify-center rounded-lg border px-4 py-3 transition",
                 fillsLastRow && last && "sm:col-span-2",
                 twoUpOnPhone && options.length % 2 === 1 && last && "col-span-2",
                 twoUpOnPhone && columns === 3 && options.length % 3 === 2 && last && "sm:col-span-2",
                 "has-[:focus-visible]:outline has-[:focus-visible]:outline-2",
-                "has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy",
+                "has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy-text",
                 active
                   ? "border-navy bg-navy text-white shadow-md"
                   : "border-edge bg-surface shadow-sm hover:border-edge-strong hover:bg-surface-2",

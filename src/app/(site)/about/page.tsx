@@ -129,7 +129,7 @@ export default function AboutPage() {
             </div>
 
             <aside className="h-fit border border-edge rounded-lg bg-surface p-8 shadow-sm">
-              <h2 className="mb-6 text-sm font-semibold tracking-widest text-amber-deep uppercase">
+              <h2 className="mb-6 text-sm font-semibold tracking-widest text-amber-ink uppercase">
                 At a glance
               </h2>
               <dl className="grid gap-5">
@@ -166,7 +166,7 @@ export default function AboutPage() {
                         href={url}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="text-sm font-semibold text-navy-text no-underline hover:text-amber-deep"
+                        className="text-sm font-semibold text-navy-text no-underline hover:text-amber-ink"
                       >
                         {url.includes("linkedin")
                           ? "LinkedIn"

@@ -50,7 +50,7 @@ export default function ServicesPage() {
                 <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
                   <div>
                     <h2 className="text-2xl font-semibold">{service.name}</h2>
-                    <p className="mt-1 mb-3 text-sm font-bold text-amber-deep">
+                    <p className="mt-1 mb-3 text-sm font-bold text-amber-ink">
                       {"from" in service
                         ? `From ${formatFrom(service.from)}`
                         : "Fixed quote"}
@@ -64,13 +64,13 @@ export default function ServicesPage() {
                   </div>
 
                   <div>
-                    <h3 className="mb-4 text-sm font-semibold tracking-widest text-amber-deep uppercase">
+                    <h3 className="mb-4 text-sm font-semibold tracking-widest text-amber-ink uppercase">
                       What&apos;s included
                     </h3>
                     <ul className="grid gap-3 text-sm">
                       {service.includes.map((item) => (
                         <li key={item} className="flex gap-3">
-                          <span aria-hidden="true" className="text-amber-deep">
+                          <span aria-hidden="true" className="text-amber-ink">
                             ✓
                           </span>
                           <span className="text-muted">{item}</span>
@@ -104,7 +104,7 @@ export default function ServicesPage() {
                     {landing.heading}
                   </h3>
                   <p className="text-sm text-muted">{landing.audience}</p>
-                  <span className="mt-4 inline-block text-sm font-semibold text-amber-deep">
+                  <span className="mt-4 inline-block text-sm font-semibold text-amber-ink">
                     Read more →
                   </span>
                 </Link>

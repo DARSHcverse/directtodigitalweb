@@ -17,7 +17,7 @@ export function FaqSection() {
                 {faq.question}
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-amber-deep transition-transform duration-300 group-open:rotate-45"
+                  className="shrink-0 text-amber-ink transition-transform duration-300 group-open:rotate-45"
                 >
                   +
                 </span>

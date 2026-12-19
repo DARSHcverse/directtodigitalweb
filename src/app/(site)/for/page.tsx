@@ -67,7 +67,7 @@ export default function ForIndexPage() {
                   >
                     <h3 className="text-lg font-bold text-navy-text">{landing.heading}</h3>
                     <p className="mt-2 flex-1 text-sm text-muted">{landing.audience}</p>
-                    <span className="mt-4 text-sm font-bold text-amber-deep">
+                    <span className="mt-4 text-sm font-bold text-amber-ink">
                       Read more <span aria-hidden="true">→</span>
                     </span>
                   </Link>

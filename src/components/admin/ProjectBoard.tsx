@@ -43,7 +43,7 @@ export function ProjectBoard({ projects }: { projects: BoardProject[] }) {
                 <article key={p.id} className="rounded-lg bg-surface p-3">
                   <Link
                     href={adminPath(`projects/${p.id}`)}
-                    className="block font-bold text-navy-text no-underline hover:text-amber-deep"
+                    className="block font-bold text-navy-text no-underline hover:text-amber-ink"
                   >
                     {p.title}
                   </Link>

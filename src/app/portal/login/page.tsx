@@ -61,7 +61,7 @@ export default async function PortalLoginPage() {
               Not a client yet?{" "}
               <Link
                 href="/quote"
-                className="font-semibold text-navy-text hover:text-amber-deep"
+                className="font-semibold text-navy-text hover:text-amber-ink"
               >
                 Get a fixed quote
               </Link>
@@ -70,7 +70,7 @@ export default async function PortalLoginPage() {
               Lost your code?{" "}
               <a
                 href={`mailto:${site.contactEmail}?subject=Lost%20my%20sign-in%20code`}
-                className="font-semibold text-navy-text hover:text-amber-deep"
+                className="font-semibold text-navy-text hover:text-amber-ink"
               >
                 Email me
               </a>{" "}

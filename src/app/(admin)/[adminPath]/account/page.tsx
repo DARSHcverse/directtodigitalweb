@@ -29,7 +29,11 @@ export default async function AccountPage() {
             public sign-up or recovery route. Re-run the setup script with the
             same email and a new password to reset it from the command line.
           </p>
-          <code className="mt-3 block overflow-x-auto bg-bg p-3 text-xs text-ink">
+          <code
+            tabIndex={0}
+            aria-label="Reset command"
+            className="mt-3 block overflow-x-auto bg-bg p-3 text-xs text-ink"
+          >
             node --env-file=.env.local scripts/create-owner.mjs &lt;email&gt; &lt;new-password&gt;
           </code>
         </section>

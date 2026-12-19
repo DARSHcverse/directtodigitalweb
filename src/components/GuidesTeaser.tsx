@@ -13,7 +13,7 @@ export function GuidesTeaser() {
         <h2 id="guides-heading" className="text-4xl leading-none font-extrabold tracking-display text-navy-text">
           Guides for tradespeople
         </h2>
-        <Link href="/guides" className="text-sm font-bold text-navy-text no-underline hover:text-amber-deep">
+        <Link href="/guides" className="text-sm font-bold text-navy-text no-underline hover:text-amber-ink">
           All guides →
         </Link>
       </div>

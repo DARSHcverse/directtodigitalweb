@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   ChoiceGroup,
@@ -70,23 +70,39 @@ const BOOKING_LED = new Set(["garage", "car detailing"]);
  * It stays one page. A multi-step wizard would hide the length but add taps
  * and a sense of commitment, and there is not enough here to justify either.
  */
+/**
+ * Applies ?trade= and ?need= after hydration. Kept in its own Suspense
+ * boundary so the form itself is in the static HTML: reading search params in
+ * QuoteForm made the whole form client-only, and the footer jumped 2,000px
+ * down when it appeared.
+ */
+function PrefillFromUrl({ apply }: { apply: (trade: string, need: string) => void }) {
+  const params = useSearchParams();
+  const tradeParam = params.get("trade") ?? "";
+  const needParam = params.get("need") ?? "";
+  useEffect(() => {
+    if (!tradeParam && !needParam) return;
+    const need =
+      NEED_FROM_PARAM[needParam] ??
+      (BOOKING_LED.has(tradeParam) ? "Website with online booking" : projectTypes[0]);
+    apply(TRADE_FROM_PARAM[tradeParam] ?? "", need as string);
+    // Once per URL; apply is recreated every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tradeParam, needParam]);
+  return null;
+}
+
 export function QuoteForm() {
   const formRef = useRef<HTMLDivElement>(null);
   const [showSuccess, setShowSuccess] = useState(false);
-  const params = useSearchParams();
-  const tradeParam = params.get("trade") ?? "";
-  const preset = TRADE_FROM_PARAM[tradeParam] ?? "";
-  const needPreset =
-    NEED_FROM_PARAM[params.get("need") ?? ""] ??
-    (BOOKING_LED.has(tradeParam) ? "Website with online booking" : projectTypes[0]);
   const { form, status, handleChange, setField, submit } = useLeadForm({
-    trade: preset as string,
+    trade: "",
     town: "",
     website: "",
     name: "",
     email: "",
     phone: "",
-    projectType: needPreset as string,
+    projectType: projectTypes[0] as string,
     budget: "",
     timeline: "",
     details: "",
@@ -121,6 +137,14 @@ export function QuoteForm() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <PrefillFromUrl
+          apply={(trade, need) => {
+            if (trade) setField("trade", trade);
+            setField("projectType", need);
+          }}
+        />
+      </Suspense>
       <SuccessOverlay
         open={showSuccess}
         heading={"Quote request sent"}

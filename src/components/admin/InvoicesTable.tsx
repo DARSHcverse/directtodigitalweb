@@ -46,7 +46,7 @@ export function InvoicesTable({ invoices }: { invoices: InvoiceRow[] }) {
         cell: ({ row }) => (
           <Link
             href={adminPath(`invoices/${row.original.id}`)}
-            className="font-mono font-semibold text-navy-text no-underline hover:text-amber-deep"
+            className="font-mono font-semibold text-navy-text no-underline hover:text-amber-ink"
           >
             {row.original.invoice_number ?? "Draft"}
           </Link>

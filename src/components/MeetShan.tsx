@@ -29,7 +29,7 @@ export function MeetShan() {
             <p className="mt-1 max-w-[46rem] text-muted">
               I&apos;m Shan. I build every site myself, I answer the phone
               myself, and you own what I build.{" "}
-              <Link href="/about" className="font-semibold text-navy-text hover:text-amber-deep">
+              <Link href="/about" className="font-semibold text-navy-text hover:text-amber-ink">
                 More about me
               </Link>
             </p>
