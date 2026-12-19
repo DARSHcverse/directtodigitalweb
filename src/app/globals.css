@@ -581,3 +581,76 @@
 @media (prefers-reduced-motion: reduce) {
   .seg-lens { transition: none; }
 }
+
+/**
+ * Liquid glass (DESIGN.md UI B). glass.ts draws the glass bodies; these rules
+ * place them and give every browser a sensible look on their own.
+ *
+ * Bars: content scrolls under them, frosted everywhere, and in Chromium the
+ * edges really refract (the .lg-chromium .lg-live rules). Opacity is kept
+ * high enough that text on the bar passes AA even over pure white or navy.
+ */
+.glass-bar,
+.glass-bar-light {
+  -webkit-backdrop-filter: saturate(170%) blur(16px);
+  backdrop-filter: saturate(170%) blur(16px);
+}
+
+.surface-navy.glass-bar {
+  background-color: rgb(15 42 71 / 0.88);
+}
+
+.glass-bar-light {
+  background-color: color-mix(in srgb, var(--color-surface) 78%, transparent);
+}
+
+.lg-chromium .glass-bar.lg-live,
+.lg-chromium .glass-bar-light.lg-live {
+  -webkit-backdrop-filter: var(--lg-backdrop) saturate(170%) blur(4px);
+  backdrop-filter: var(--lg-backdrop) saturate(170%) blur(4px);
+}
+
+/* Glass bodies drawn under chosen controls. */
+.lg-el {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  will-change: transform;
+}
+
+.lg-skin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* --lg-tint is the glass colour; --lg-behind is what the glass sits on. */
+[data-glass="amber"] {
+  --lg-tint: rgb(245 166 35 / 0.88);
+  --lg-behind: var(--color-bg);
+}
+
+[data-glass="amber"]:hover {
+  --lg-tint: rgb(245 166 35 / 0.94);
+}
+
+[data-glass="quiet"] {
+  --lg-tint: rgb(255 255 255 / 0.55);
+  --lg-behind: var(--color-bg);
+}
+
+.surface-navy [data-glass="amber"] { --lg-behind: #0f2a47; }
+.surface-navy [data-glass="quiet"] { --lg-tint: rgb(255 255 255 / 0.1); --lg-behind: #0f2a47; }
+.glass-bar-light [data-glass] { --lg-behind: var(--color-surface); }
+
+:root[data-theme="dark"] [data-glass="quiet"] { --lg-tint: rgb(40 46 56 / 0.5); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-glass="quiet"] { --lg-tint: rgb(40 46 56 / 0.5); }
+}

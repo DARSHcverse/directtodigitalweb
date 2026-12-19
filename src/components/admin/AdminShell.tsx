@@ -47,7 +47,10 @@ export function AdminShell({
           <AdminSearch variant="icon" />
         </header>
 
-        <header className="sticky top-0 z-30 hidden h-16 shrink-0 items-center gap-3 border-b border-edge bg-surface px-6 md:flex print:hidden">
+        <header
+          data-glass-live="20"
+          className="glass-bar-light sticky top-0 z-30 hidden h-16 shrink-0 items-center gap-3 border-b border-edge px-6 md:flex print:hidden"
+        >
           <AdminSearch variant="bar" />
           <div className="ml-auto flex items-center gap-2">
             <QuickAdd variant="button" />

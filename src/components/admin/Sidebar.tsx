@@ -186,6 +186,7 @@ export function QuickAdd({ variant }: { variant: "fab" | "button" }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Add new"
+        data-glass="amber"
         className={
           variant === "fab"
             ? "lift fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 grid size-14 place-items-center rounded-full bg-amber text-3xl leading-none text-on-amber shadow-lg md:hidden print:hidden"

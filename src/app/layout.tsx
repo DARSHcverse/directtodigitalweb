@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { ThemeScript } from "@/components/ThemeScript";
+import { GlassEngine } from "@/components/GlassEngine";
 
 /**
  * Self-hosted and cut down to Latin text, 400 to 800 weight, one optical size.
@@ -102,6 +103,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans">
         {children}
+        <GlassEngine />
         <Analytics />
         <SpeedInsights />
       </body>

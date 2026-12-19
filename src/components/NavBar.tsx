@@ -44,7 +44,7 @@ export function NavBar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="surface-navy sticky top-0 z-30 border-b border-edge">
+    <header className="surface-navy glass-bar sticky top-0 z-30 border-b border-edge" data-glass-live="24">
       <div className="mx-auto flex w-[92%] max-w-[1200px] items-center justify-between gap-6 py-4">
         <Link
           href="/"
@@ -112,6 +112,7 @@ export function NavBar() {
           </a>
           <Link
             href="/quote"
+            data-glass="amber"
             className="lift ml-2 rounded-full bg-amber px-5 py-2.5 text-sm font-extrabold text-on-amber no-underline"
           >
             Get a quote
@@ -123,6 +124,7 @@ export function NavBar() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-nav"
+          data-glass="quiet"
           className="rounded-lg border border-edge p-2.5 text-navy-text lg:hidden"
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>

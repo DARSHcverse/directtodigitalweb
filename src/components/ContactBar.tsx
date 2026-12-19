@@ -26,9 +26,10 @@ export function ContactBar() {
   return (
     <nav
       aria-label="Contact"
-      className="fixed inset-x-0 bottom-0 z-40 flex border-t-2 border-navy bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
+      data-glass-live="16"
+      className="glass-bar-light fixed inset-x-0 bottom-0 z-40 flex border-t border-edge pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
     >
-      <a href={telHref} className={cn(item, "text-navy-text hover:bg-bg")}>
+      <a href={telHref} className={cn(item, "text-navy-text hover:bg-surface-2/60")}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
             d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
