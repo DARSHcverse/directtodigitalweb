@@ -7,6 +7,10 @@ import { getDashboard } from "@/lib/admin/dashboard";
 import { formatMoney } from "@/lib/admin/invoices";
 import { adminPath } from "@/lib/admin/paths";
 import { SEGMENTS, SEGMENT_LABEL } from "@/lib/admin/shared";
+import { cookies } from "next/headers";
+import { TrendCharts } from "@/components/admin/TrendCharts";
+import { getTrends } from "@/lib/admin/trends";
+import { RANGE_COOKIE, isRange, type Range } from "@/lib/admin/trend-buckets";
 
 export const dynamic = "force-dynamic";
 
@@ -28,9 +32,17 @@ function greeting(): string {
   return hour < 18 ? "Good afternoon" : "Good evening";
 }
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ range?: string }>;
+}) {
   const owner = await requireOwner();
-  const d = await getDashboard();
+  // The chosen range: the link's, else the one remembered on this browser.
+  const asked = (await searchParams).range;
+  const saved = (await cookies()).get(RANGE_COOKIE)?.value;
+  const range: Range = isRange(asked) ? asked : isRange(saved) ? saved : "30";
+  const [d, trends] = await Promise.all([getDashboard(), getTrends(range)]);
 
   // Replies first, then money, then new enquiries: oldest promises come first.
   const tasks: Task[] = [
@@ -116,7 +128,7 @@ export default async function DashboardPage() {
 
         <div className="grid content-start gap-4">
           <section aria-labelledby="sources" className="rounded-xl border border-edge bg-surface p-4 shadow-sm">
-            <h2 id="sources" className="text-xl font-extrabold text-navy-text">Where leads come from</h2>
+            <h2 id="sources" className="text-xl font-extrabold text-navy-text">What leads are for</h2>
             <p className="mb-3 text-sm text-muted">Last 90 days</p>
             <div className="grid gap-3">
               {SEGMENTS.map((s) => (
@@ -126,7 +138,7 @@ export default async function DashboardPage() {
                   </p>
                   <div className="h-2 overflow-hidden rounded-full bg-edge">
                     <div
-                      className="h-full rounded-full bg-amber"
+                      className="h-full rounded-full bg-navy-text"
                       style={{ width: `${leadTotal ? (d.segments[s] / leadTotal) * 100 : 0}%` }}
                     />
                   </div>
@@ -162,6 +174,8 @@ export default async function DashboardPage() {
         </div>
         <ProjectBoard projects={d.activeProjects} />
       </section>
+
+      <TrendCharts trends={trends} />
     </AdminShell>
   );
 }

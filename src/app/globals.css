@@ -529,32 +529,37 @@
   transition: transform 0.5s var(--ease-spring);
 }
 
+/* On dark the track sinks to surface-2 and the lens rises above it, so the
+   chosen option reads as raised, not as a hole. */
+:root[data-theme="dark"] .seg-lens-group { background: var(--color-surface-2); }
 :root[data-theme="dark"] .seg-lens {
   background:
-    radial-gradient(130% 100% at 30% 0%, rgb(255 255 255 / 0.22), transparent 60%),
-    var(--color-surface);
+    radial-gradient(130% 100% at 30% 0%, rgb(255 255 255 / 0.16), transparent 60%),
+    #2e3644;
+}
+
+
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .seg-lens-group { background: var(--color-surface-2); }
+  :root:not([data-theme="light"]) .seg-lens {
+    background:
+      radial-gradient(130% 100% at 30% 0%, rgb(255 255 255 / 0.16), transparent 60%),
+      #2e3644;
+  }
 }
 
 /* On the navy stage the track is a faint tint and the lens a brighter chip,
    so the chosen option reads as raised rather than sunk. */
-.surface-navy .seg-lens-group {
+:root .surface-navy .seg-lens-group {
   background: rgb(255 255 255 / 0.06);
 }
 
-.surface-navy .seg-lens,
-:root[data-theme="dark"] .surface-navy .seg-lens {
+:root .surface-navy .seg-lens {
   background:
     radial-gradient(130% 100% at 30% 0%, rgb(255 255 255 / 0.32), transparent 60%),
     rgb(255 255 255 / 0.16);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.25), inset 0 0 0 0.5px rgb(255 255 255 / 0.3);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) :not(.surface-navy) > .seg-lens-group > .seg-lens {
-    background:
-      radial-gradient(130% 100% at 30% 0%, rgb(255 255 255 / 0.22), transparent 60%),
-      var(--color-surface);
-  }
 }
 
 .seg-lens-group:active .seg-lens {
@@ -944,4 +949,74 @@ form [data-glass] { --lg-behind: var(--color-surface); }
 @media (prefers-reduced-motion: reduce) {
   .wake-sky i, .wake-card { animation: none !important; }
   .odo-s { transition: none !important; }
+}
+
+/**
+ * Dashboard charts (DESIGN.md UI E, dataviz rules): one navy series, thin
+ * marks with rounded data-ends, hairline solid grid, text in text colours.
+ */
+:root {
+  --viz-series: var(--color-navy-text);
+  --viz-grid: rgb(16 18 27 / 0.07);
+}
+
+:root[data-theme="dark"] { --viz-grid: rgb(255 255 255 / 0.07); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --viz-grid: rgb(255 255 255 / 0.07); }
+}
+
+.viz-card { position: relative; margin: 0; padding: 16px 18px 14px; min-width: 0; }
+.viz-plot { position: relative; min-height: 60px; }
+svg.viz { display: block; width: 100%; height: auto; max-width: 100%; overflow: visible; }
+svg.viz:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-accent-ring); border-radius: 8px; }
+.viz-grid line { stroke: var(--viz-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.viz-base { stroke: var(--color-edge-strong); stroke-width: 1; shape-rendering: crispEdges; }
+.viz-axis { fill: var(--color-faint); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.viz-label { fill: var(--color-muted); font-size: 12.5px; font-weight: 500; }
+.viz-end { fill: var(--color-muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.viz-col { fill: var(--viz-series); transition: opacity 0.15s; }
+.viz-col.muted { fill: var(--color-faint); opacity: 0.55; }
+svg.viz:hover .viz-col:not(.on), svg.viz:focus .viz-col:not(.on) { opacity: 0.55; }
+svg.viz .viz-col.on { opacity: 1; }
+.viz-line { fill: none; stroke: var(--viz-series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.viz-area { fill: var(--viz-series); opacity: 0.1; }
+.viz-dot { fill: var(--viz-series); stroke: var(--color-surface); stroke-width: 2; }
+.viz-cross { stroke: var(--color-faint); stroke-width: 1; }
+.viz-hit { fill: transparent; }
+.viz-tip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  display: grid;
+  gap: 1px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-edge-strong);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  color: var(--color-faint);
+  white-space: nowrap;
+}
+.viz-tip[hidden] { display: none; }
+.viz-tip strong { font-size: 14px; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.viz-empty {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  color: var(--color-faint);
+  font-size: 13.5px;
+  border: 1px dashed var(--color-edge-strong);
+  border-radius: 12px;
+  background: var(--color-surface-2);
+}
+.viz-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.viz-table th, .viz-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-edge); }
+.viz-table th { color: var(--color-faint); font-weight: 600; font-size: 12px; }
+.viz-table td:last-child, .viz-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.viz-tablebox { max-height: 260px; overflow-y: auto; }
+
+@media (forced-colors: active) {
+  .viz-col, .viz-line, .viz-dot { forced-color-adjust: auto; }
 }

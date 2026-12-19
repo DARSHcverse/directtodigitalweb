@@ -31,7 +31,7 @@ export async function AdminShell({
 
   return (
     <>
-    {wakeDue ? <WakeScreen name={site.founder.split(" ")[0]!} tagline={site.tagline} /> : null}
+    {wakeDue ? <WakeScreen name="Shan" tagline={site.tagline} /> : null}
     <div className="flex min-h-dvh" data-wake-inert={wakeDue || undefined} inert={wakeDue || undefined}>
       <a
         href="#admin-main"
