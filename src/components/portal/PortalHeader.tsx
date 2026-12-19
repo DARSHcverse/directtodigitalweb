@@ -18,14 +18,14 @@ export function PortalHeader({ businessName }: { businessName: string }) {
           <ThemeToggle />
           <a
             href={`mailto:${site.contactEmail}`}
-            className="border-2 border-edge rounded-lg px-4 py-2 text-sm font-bold text-muted no-underline transition hover:border-navy hover:text-navy-text"
+            className="border border-edge rounded-lg px-4 py-2 text-sm font-bold text-muted no-underline transition hover:border-navy hover:text-navy-text"
           >
             Email me
           </a>
           <form action={portalSignOut}>
             <button
               type="submit"
-              className="border-2 border-edge rounded-lg px-4 py-2 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text"
+              className="border border-edge rounded-lg px-4 py-2 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text"
             >
               Sign out
             </button>

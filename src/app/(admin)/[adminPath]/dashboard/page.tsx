@@ -88,7 +88,7 @@ export default async function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
-        <section aria-labelledby="do-next" className="rounded-xl border border-edge bg-surface p-4">
+        <section aria-labelledby="do-next" className="rounded-xl border border-edge bg-surface p-4 shadow-sm">
           <h2 id="do-next" className="mb-1 text-xl font-extrabold text-navy-text">Do next</h2>
           {tasks.length === 0 ? (
             <p className="py-3 text-muted">You are clear. New enquiries and client messages land here.</p>
@@ -115,7 +115,7 @@ export default async function DashboardPage() {
         </section>
 
         <div className="grid content-start gap-4">
-          <section aria-labelledby="sources" className="rounded-xl border border-edge bg-surface p-4">
+          <section aria-labelledby="sources" className="rounded-xl border border-edge bg-surface p-4 shadow-sm">
             <h2 id="sources" className="text-xl font-extrabold text-navy-text">Where leads come from</h2>
             <p className="mb-3 text-sm text-muted">Last 90 days</p>
             <div className="grid gap-3">
@@ -136,7 +136,7 @@ export default async function DashboardPage() {
           </section>
 
           {d.waitingOnClient.length > 0 ? (
-            <section aria-labelledby="waiting" className="rounded-xl border border-edge bg-surface p-4">
+            <section aria-labelledby="waiting" className="rounded-xl border border-edge bg-surface p-4 shadow-sm">
               <h2 id="waiting" className="mb-2 text-xl font-extrabold text-navy-text">Waiting on clients</h2>
               <ul className="grid gap-2">
                 {d.waitingOnClient.map((p) => (

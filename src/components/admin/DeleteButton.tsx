@@ -69,7 +69,7 @@ export function DeleteButton({
         className={
           compact
             ? "min-h-11 px-1 text-sm font-bold text-danger transition hover:underline"
-            : "rounded-md border-2 border-danger px-4 py-2 text-sm font-bold text-danger transition hover:bg-danger hover:text-white"
+            : "rounded-md border border-edge-strong px-4 py-2 text-sm font-bold text-danger transition hover:bg-danger/10 bg-surface shadow-sm"
         }
       >
         Delete
@@ -100,7 +100,7 @@ export function DeleteButton({
   }
 
   return (
-    <div className="rounded-lg border-2 border-danger bg-surface p-4">
+    <div className="rounded-lg border border-danger/40 bg-surface p-4 shadow-md">
       <p className="text-sm font-bold text-navy-text">
         Permanently delete {what}?
       </p>
@@ -115,7 +115,7 @@ export function DeleteButton({
         <button
           type="button"
           onClick={() => setConfirming(false)}
-          className="rounded-md border-2 border-edge px-4 py-2 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text"
+          className="rounded-md border border-edge px-4 py-2 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text"
         >
           Cancel
         </button>

@@ -9,7 +9,7 @@ export default async function LoginPage() {
 
   return (
     <main className="surface-navy flex min-h-screen items-center justify-center px-6">
-      <div className="w-full max-w-sm border-2 border-navy rounded-lg bg-surface p-8">
+      <div className="w-full max-w-sm border border-edge rounded-lg bg-surface p-8 shadow-sm">
         <p className="rule-label mb-3 text-xs font-bold tracking-[0.2em] text-navy-text uppercase">
           Trade Web Co
         </p>

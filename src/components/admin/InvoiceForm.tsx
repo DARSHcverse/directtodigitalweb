@@ -11,7 +11,7 @@ import type { Client, Invoice, InvoiceLine, Project } from "@/lib/db/types";
 const initial: InvoiceFormState = { error: null };
 
 const field =
-  "w-full border border-edge rounded-lg bg-surface px-3 py-2.5 text-ink outline-none transition focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)]";
+  "w-full border border-edge rounded-lg bg-surface px-3 py-2.5 text-ink outline-none transition focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)] focus:ring-3 focus:ring-accent-ring";
 const label = "mb-2 block text-sm font-medium text-muted";
 
 type Row = { description: string; quantity: string; unit_price: string };
@@ -169,7 +169,7 @@ export function InvoiceForm({
               { description: "", quantity: "1", unit_price: "" },
             ])
           }
-          className="mt-3 rounded-full border-2 border-navy-text px-4 py-2 text-sm font-bold text-navy-text transition hover:bg-navy-text hover:text-bg"
+          className="mt-3 rounded-full border border-edge-strong px-4 py-2 text-sm font-bold text-navy-text transition bg-surface shadow-sm hover:bg-surface-2"
         >
           Add line
         </button>

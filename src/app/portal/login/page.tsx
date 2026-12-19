@@ -53,7 +53,7 @@ export default async function PortalLoginPage() {
               every time.
             </p>
 
-            <div className="border-2 border-navy rounded-lg bg-surface p-6">
+            <div className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
               <PortalLoginForm />
             </div>
 

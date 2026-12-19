@@ -38,7 +38,7 @@ export function ProjectCard({
     );
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border-2 border-edge bg-surface transition duration-300 hover:-translate-y-0.5 hover:border-navy">
+    <article className="group flex flex-col overflow-hidden rounded-lg border border-edge bg-surface transition duration-300 hover:-translate-y-0.5 hover:border-edge-strong shadow-sm hover:shadow-md">
       {external(
         <Image
           src={project.image}

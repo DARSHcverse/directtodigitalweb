@@ -63,10 +63,10 @@ export default function PricingPage() {
                     <article
                       key={tier.name}
                       className={cn(
-                        "relative flex h-full flex-col border-2 bg-surface p-8 transition duration-300",
+                        "relative flex h-full flex-col rounded-lg border bg-surface p-8 transition duration-300",
                         tier.featured
-                          ? "border-amber shadow-none"
-                          : "border-edge hover:border-navy",
+                          ? "border-2 border-amber shadow-lg"
+                          : "border-edge shadow-sm hover:border-edge-strong hover:shadow-md",
                       )}
                     >
                       {tier.featured ? (
@@ -152,7 +152,7 @@ export default function PricingPage() {
               {adminExplainer.comparison.map((row) => (
                 <article
                   key={row.tier}
-                  className="border-2 border-edge rounded-lg bg-surface p-6"
+                  className="border border-edge rounded-lg bg-surface p-6 shadow-sm"
                 >
                   <p className="text-xs font-bold tracking-[0.2em] text-muted uppercase">
                     {row.tier}
@@ -168,7 +168,7 @@ export default function PricingPage() {
             </div>
           </section>
 
-          <div className="mt-12 border-2 border-edge rounded-lg bg-surface p-8">
+          <div className="mt-12 border border-edge rounded-lg bg-surface p-8 shadow-sm">
             <h2 className="mb-3 text-xl font-bold text-navy-text">
               What affects the price?
             </h2>

@@ -57,7 +57,7 @@ export default async function ProjectDetailPage({
           ) : null}
         </div>
 
-        <section className="mb-6 border-2 border-edge rounded-lg bg-surface p-6">
+        <section className="mb-6 border border-edge rounded-lg bg-surface p-6 shadow-sm">
           <h2 className="mb-4 text-sm font-bold tracking-[0.2em] text-muted uppercase">
             Stage
           </h2>
@@ -70,10 +70,10 @@ export default async function ProjectDetailPage({
                   type="submit"
                   disabled={s === project.stage}
                   className={cn(
-                    "border-2 px-4 py-2 text-sm font-semibold transition",
+                    "rounded-lg border px-4 py-2 text-sm font-semibold transition",
                     s === project.stage
                       ? "border-navy bg-navy text-white"
-                      : "border-edge text-muted hover:border-navy hover:text-navy-text",
+                      : "border-edge bg-surface text-muted shadow-sm hover:bg-surface-2 hover:text-navy-text",
                   )}
                 >
                   {STAGE_LABEL[s]}
@@ -93,13 +93,13 @@ export default async function ProjectDetailPage({
         </div>
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <section className="border-2 border-edge rounded-lg bg-surface p-6">
+          <section className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
             <h2 className="mb-6 text-xl font-bold text-navy-text">Details</h2>
             <ProjectForm project={project} clients={clients} />
           </section>
 
           <div className="grid gap-6">
-            <section className="border-2 border-edge rounded-lg bg-surface p-6">
+            <section className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
               <h2 className="mb-2 text-lg font-bold text-navy-text">Client brief</h2>
               <p className="mb-4 text-sm leading-relaxed text-muted">
                 {locked
@@ -111,7 +111,7 @@ export default async function ProjectDetailPage({
                 <input type="hidden" name="lock" value={locked ? "0" : "1"} />
                 <button
                   type="submit"
-                  className="border-2 border-navy rounded-lg px-4 py-2 text-sm font-bold text-navy-text transition hover:bg-navy hover:text-white"
+                  className="border border-edge-strong rounded-lg px-4 py-2 text-sm font-bold text-navy-text transition bg-surface shadow-sm hover:bg-surface-2"
                 >
                   {locked ? "Unlock brief" : "Lock brief"}
                 </button>
@@ -142,7 +142,7 @@ export default async function ProjectDetailPage({
                 <input type="hidden" name="id" value={project.id} />
                 <button
                   type="submit"
-                  className="border-2 border-danger px-4 py-2 text-sm font-bold text-danger transition hover:bg-danger hover:text-white"
+                  className="border border-edge-strong px-4 py-2 text-sm font-bold text-danger transition hover:bg-danger/10 bg-surface shadow-sm"
                 >
                   Archive project
                 </button>

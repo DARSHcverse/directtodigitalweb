@@ -111,7 +111,7 @@ export function AdminSearch({ variant }: { variant: "icon" | "bar" }) {
             onChange={(e) => change(e.target.value)}
             placeholder="Search everything"
             aria-label="Search everything"
-            className="min-h-12 w-full rounded-lg border border-edge bg-bg px-3 text-base text-ink outline-none focus:border-navy"
+            className="min-h-12 w-full rounded-lg border border-edge bg-bg px-3 text-base text-ink outline-none focus:border-navy focus:ring-3 focus:ring-accent-ring"
           />
           <div className="mt-3 min-h-48" aria-live="polite">
             {!searching ? (

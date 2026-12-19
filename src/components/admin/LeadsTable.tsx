@@ -258,7 +258,7 @@ export function LeadsTable({ leads }: { leads: Lead[] }) {
         }),
       }}
       renderCard={(l) => (
-        <div className="rounded-xl border border-edge bg-surface p-4">
+        <div className="rounded-xl border border-edge bg-surface p-4 shadow-sm">
           <div className="flex items-start justify-between gap-3">
             <Link
               href={adminPath(`leads/${l.id}`)}

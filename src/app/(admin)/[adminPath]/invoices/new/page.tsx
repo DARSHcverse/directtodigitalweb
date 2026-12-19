@@ -32,7 +32,7 @@ export default async function NewInvoicePage({
         </p>
 
         {clients.length === 0 ? (
-          <div className="border-2 border-edge rounded-lg bg-surface p-8 text-center">
+          <div className="border border-edge rounded-lg bg-surface p-8 text-center shadow-sm">
             <p className="font-bold text-navy-text">Add a client first</p>
             <Link
               href={adminPath("clients/new")}
@@ -42,7 +42,7 @@ export default async function NewInvoicePage({
             </Link>
           </div>
         ) : (
-          <div className="border-2 border-edge rounded-lg bg-surface p-6">
+          <div className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
             <InvoiceForm
               clients={clients}
               projects={projects}

@@ -12,7 +12,7 @@ export default async function AccountPage() {
         </h1>
         <p className="mb-8 text-muted">Signed in as {owner.email}</p>
 
-        <section className="border-2 border-edge rounded-lg bg-surface p-6">
+        <section className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
           <h2 className="mb-1 text-xl font-bold text-navy-text">Change password</h2>
           <p className="mb-6 text-sm text-muted">
             You will stay signed in on this device.

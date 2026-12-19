@@ -57,7 +57,7 @@ export default async function InvoicesPage({
             </p>
             <Link
               href={adminPath("settings")}
-              className="mt-3 inline-block border-2 border-navy rounded-lg px-4 py-2 text-sm font-bold text-navy-text no-underline transition hover:bg-navy hover:text-white"
+              className="mt-3 inline-block border border-edge-strong rounded-lg px-4 py-2 text-sm font-bold text-navy-text no-underline transition bg-surface shadow-sm hover:bg-surface-2"
             >
               Business settings
             </Link>

@@ -66,7 +66,7 @@ export function SuccessOverlay({
         className="animate-overlay-in absolute inset-0 bg-navy-deep/70 backdrop-blur-sm"
       />
 
-      <div className="animate-card-in relative w-full max-w-md overflow-hidden rounded-lg border-2 border-navy bg-surface">
+      <div className="animate-card-in relative w-full max-w-md overflow-hidden rounded-lg border border-edge bg-surface shadow-sm">
         <div className="h-1.5 w-full bg-amber" />
 
         <div className="px-8 pt-10 pb-8 text-center">
@@ -135,7 +135,7 @@ export function SuccessOverlay({
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="flex-1 border-2 border-navy rounded-lg px-5 py-3.5 text-sm font-bold text-navy-text transition hover:bg-navy hover:text-white"
+              className="flex-1 border border-edge-strong rounded-lg px-5 py-3.5 text-sm font-bold text-navy-text transition bg-surface shadow-sm hover:bg-surface-2"
             >
               Close
             </button>

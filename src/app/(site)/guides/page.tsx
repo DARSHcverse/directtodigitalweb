@@ -51,7 +51,7 @@ export default function GuidesIndex() {
                 <li key={g.slug}>
                   <Link
                     href={`/guides/${g.slug}`}
-                    className="flex h-full flex-col rounded-lg border-2 border-edge bg-surface p-6 no-underline transition hover:border-navy"
+                    className="flex h-full flex-col rounded-lg border border-edge bg-surface p-6 no-underline transition hover:border-edge-strong shadow-sm hover:shadow-md"
                   >
                     {g.status === "draft" ? (
                       <span className="mb-2 self-start rounded bg-amber px-2 py-0.5 text-xs font-bold text-on-amber">

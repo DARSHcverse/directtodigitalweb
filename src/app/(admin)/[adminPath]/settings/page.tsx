@@ -27,11 +27,11 @@ export default async function SettingsPage() {
         ) : null}
 
         {settings ? (
-          <div className="border-2 border-edge rounded-lg bg-surface p-6">
+          <div className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
             <SettingsForm settings={settings} />
           </div>
         ) : (
-          <div className="border-2 border-edge rounded-lg bg-surface p-8 text-center">
+          <div className="border border-edge rounded-lg bg-surface p-8 text-center shadow-sm">
             <p className="font-bold text-navy-text">Settings row missing</p>
             <p className="mt-2 text-sm text-muted">
               The business_settings table should contain exactly one row. Re-run

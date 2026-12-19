@@ -95,7 +95,7 @@ export function Table({
   rows: ReactNode[][];
 }) {
   return (
-    <div className="mb-6 overflow-x-auto rounded-lg border-2 border-edge">
+    <div className="mb-6 overflow-x-auto rounded-lg border border-edge">
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-bg">
@@ -149,7 +149,7 @@ export function InlineCta({
   children?: ReactNode;
 }) {
   return (
-    <aside className="my-8 flex flex-col gap-4 rounded-lg border-2 border-navy bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
+    <aside className="my-8 flex flex-col gap-4 rounded-lg border border-edge bg-surface p-5 sm:flex-row sm:items-center sm:justify-between shadow-sm">
       <p className="font-bold text-navy-text">
         {children ?? "Want a fixed price for yours? It takes about a minute."}
       </p>
@@ -162,7 +162,7 @@ export function InlineCta({
         </Link>
         <a
           href={telHref}
-          className="rounded-md border-2 border-navy px-4 py-2 text-sm font-bold text-navy-text no-underline transition hover:bg-navy hover:text-white"
+          className="rounded-md border border-edge-strong px-4 py-2 text-sm font-bold text-navy-text no-underline transition bg-surface shadow-sm hover:bg-surface-2"
         >
           {site.phone.display}
         </a>
@@ -176,7 +176,7 @@ export function FinalCta({ slug, trade }: { slug: string; trade: RelatedTrade })
   return (
     <section
       aria-labelledby="guide-cta"
-      className="mt-12 rounded-lg border-2 border-navy bg-navy p-6 text-white sm:p-8"
+      className="mt-12 rounded-lg border border-edge bg-navy p-6 text-white sm:p-8 shadow-sm"
     >
       <h2 id="guide-cta" className="text-2xl font-bold">
         Want an exact number?
@@ -194,7 +194,7 @@ export function FinalCta({ slug, trade }: { slug: string; trade: RelatedTrade })
         </Link>
         <a
           href={telHref}
-          className="rounded-md border-2 border-white/60 px-5 py-3 text-sm font-bold text-white no-underline transition hover:bg-white/10"
+          className="rounded-md border border-white/40 px-5 py-3 text-sm font-bold text-white no-underline transition hover:bg-white/10"
         >
           Call {site.phone.display}
         </a>

@@ -22,7 +22,7 @@ export function GuidesTeaser() {
           <li key={g.slug}>
             <Link
               href={`/guides/${g.slug}`}
-              className="flex h-full flex-col rounded-lg border-2 border-edge bg-surface p-6 no-underline transition hover:border-navy"
+              className="flex h-full flex-col rounded-lg border border-edge bg-surface p-6 no-underline transition hover:border-edge-strong shadow-sm hover:shadow-md"
             >
               <h3 className="text-lg font-bold text-navy-text">{g.title}</h3>
               <p className="mt-2 flex-1 leading-relaxed text-muted">{g.excerpt}</p>

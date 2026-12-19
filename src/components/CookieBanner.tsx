@@ -35,7 +35,7 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label="Cookie choice"
-      className="fixed inset-x-3 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-xl rounded-lg border-2 border-navy bg-surface p-4 shadow-lg lg:bottom-4 print:hidden"
+      className="fixed inset-x-3 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-xl rounded-lg border border-edge bg-surface p-4 shadow-lg lg:bottom-4 print:hidden shadow-sm"
     >
       <p className="text-sm leading-relaxed text-ink">
         Can I use analytics cookies to see which pages help people? They only
@@ -48,14 +48,14 @@ export function CookieBanner() {
         <button
           type="button"
           onClick={() => setConsent("granted")}
-          className="flex-1 rounded-md border-2 border-navy bg-navy px-4 py-2 text-sm font-bold text-white transition hover:bg-navy-deep"
+          className="flex-1 rounded-md border border-transparent bg-navy px-4 py-2 text-sm font-bold text-white transition hover:bg-navy-deep"
         >
           Accept
         </button>
         <button
           type="button"
           onClick={() => setConsent("denied")}
-          className="flex-1 rounded-md border-2 border-navy px-4 py-2 text-sm font-bold text-navy-text transition hover:bg-navy hover:text-white"
+          className="flex-1 rounded-md border border-edge-strong px-4 py-2 text-sm font-bold text-navy-text transition bg-surface shadow-sm hover:bg-surface-2"
         >
           Reject
         </button>

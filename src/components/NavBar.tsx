@@ -190,7 +190,7 @@ export function NavBar() {
             <div className="mt-3">
               <a
                 href={telHref}
-                className="block rounded-full border-2 border-white py-3 text-center font-bold text-navy-text no-underline"
+                className="block rounded-full border border-white/40 py-3 text-center font-bold text-navy-text no-underline"
               >
                 Call {site.phone.display}
               </a>

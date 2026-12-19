@@ -47,7 +47,7 @@ export default async function AppsPage() {
         ) : (
           <div className="grid gap-2.5 lg:grid-cols-2">
             {enquiries.map((l) => (
-              <article key={l.id} className="rounded-xl border border-edge bg-surface p-4">
+              <article key={l.id} className="rounded-xl border border-edge bg-surface p-4 shadow-sm">
                 <div className="flex items-start justify-between gap-3">
                   <Link href={adminPath(`leads/${l.id}`)} className="min-w-0 truncate font-bold text-navy-text no-underline">
                     {l.name}

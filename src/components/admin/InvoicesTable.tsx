@@ -148,7 +148,7 @@ export function InvoicesTable({ invoices }: { invoices: InvoiceRow[] }) {
         const s = displayStatus(i);
         const unpaid = s === "issued" || s === "overdue";
         return (
-          <div className="rounded-xl border border-edge bg-surface p-4">
+          <div className="rounded-xl border border-edge bg-surface p-4 shadow-sm">
             <div className="flex items-start justify-between gap-3">
               <Link
                 href={adminPath(`invoices/${i.id}`)}

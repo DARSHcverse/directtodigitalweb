@@ -98,7 +98,7 @@ export default async function InvoiceDetailPage({
                   <input type="hidden" name="undo" value="1" />
                   <button
                     type="submit"
-                    className="border-2 border-edge rounded-lg px-5 py-2.5 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text"
+                    className="border border-edge rounded-lg px-5 py-2.5 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text"
                   >
                     Mark unpaid
                   </button>
@@ -113,7 +113,7 @@ export default async function InvoiceDetailPage({
                   <input type="hidden" name="id" value={invoice.id} />
                   <button
                     type="submit"
-                    className="rounded-md border-2 border-navy px-5 py-2.5 text-sm font-bold text-navy-text transition hover:bg-navy hover:text-white"
+                    className="rounded-md border border-edge-strong px-5 py-2.5 text-sm font-bold text-navy-text transition bg-surface shadow-sm hover:bg-surface-2"
                   >
                     {invoice.sent_at ? "Send again" : "Send to client"}
                   </button>
@@ -160,7 +160,7 @@ export default async function InvoiceDetailPage({
               </p>
               <Link
                 href={adminPath("settings")}
-                className="mt-3 inline-block border-2 border-navy rounded-lg px-4 py-2 text-sm font-bold text-navy-text no-underline transition hover:bg-navy hover:text-white"
+                className="mt-3 inline-block border border-edge-strong rounded-lg px-4 py-2 text-sm font-bold text-navy-text no-underline transition bg-surface shadow-sm hover:bg-surface-2"
               >
                 Business settings
               </Link>
@@ -176,7 +176,7 @@ export default async function InvoiceDetailPage({
         />
 
         {isDraft ? (
-          <section className="mt-8 border-2 border-edge rounded-lg bg-surface p-6 print:hidden">
+          <section className="mt-8 border border-edge rounded-lg bg-surface p-6 print:hidden shadow-sm">
             <h2 className="mb-1 text-xl font-bold text-navy-text">Edit draft</h2>
             <p className="mb-6 text-sm text-muted">
               Only drafts can be changed. Once issued, corrections are made
@@ -204,7 +204,7 @@ export default async function InvoiceDetailPage({
             <input type="hidden" name="id" value={invoice.id} />
             <button
               type="submit"
-              className="border-2 border-danger px-4 py-2 text-sm font-bold text-danger transition hover:bg-danger hover:text-white"
+              className="border border-edge-strong px-4 py-2 text-sm font-bold text-danger transition hover:bg-danger/10 bg-surface shadow-sm"
             >
               {isDraft ? "Delete draft" : "Cancel invoice"}
             </button>

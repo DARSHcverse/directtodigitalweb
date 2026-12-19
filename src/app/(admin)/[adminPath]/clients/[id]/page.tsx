@@ -59,14 +59,14 @@ export default async function ClientDetailPage({
           <div className="flex flex-wrap gap-2">
             <a
               href={`mailto:${client.email}`}
-              className="border-2 border-navy rounded-lg px-4 py-2.5 text-sm font-bold text-navy-text no-underline transition hover:bg-navy hover:text-white"
+              className="border border-edge-strong rounded-lg px-4 py-2.5 text-sm font-bold text-navy-text no-underline transition bg-surface shadow-sm hover:bg-surface-2"
             >
               Email
             </a>
             {client.phone ? (
               <a
                 href={`tel:${client.phone.replace(/\s/g, "")}`}
-                className="border-2 border-navy rounded-lg px-4 py-2.5 text-sm font-bold text-navy-text no-underline transition hover:bg-navy hover:text-white"
+                className="border border-edge-strong rounded-lg px-4 py-2.5 text-sm font-bold text-navy-text no-underline transition bg-surface shadow-sm hover:bg-surface-2"
               >
                 Call
               </a>
@@ -75,18 +75,18 @@ export default async function ClientDetailPage({
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-          <section className="border-2 border-edge rounded-lg bg-surface p-6">
+          <section className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
             <h2 className="mb-6 text-xl font-bold text-navy-text">Details</h2>
             <ClientForm client={client} />
           </section>
 
           <div className="grid gap-6">
-            <section className="border-2 border-edge rounded-lg bg-surface p-6">
+            <section className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <h2 className="text-xl font-bold text-navy-text">Projects</h2>
                 <Link
                   href={`${adminPath("projects/new")}?client=${client.id}`}
-                  className="border-2 border-navy rounded-lg px-3 py-1.5 text-sm font-bold text-navy-text no-underline transition hover:bg-navy hover:text-white"
+                  className="border border-edge-strong rounded-lg px-3 py-1.5 text-sm font-bold text-navy-text no-underline transition bg-surface shadow-sm hover:bg-surface-2"
                 >
                   Add
                 </Link>
@@ -110,7 +110,7 @@ export default async function ClientDetailPage({
               )}
             </section>
 
-            <section className="border-2 border-edge rounded-lg bg-surface p-6">
+            <section className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
               <h2 className="mb-4 text-xl font-bold text-navy-text">
                 Original enquiry
               </h2>
@@ -137,7 +137,7 @@ export default async function ClientDetailPage({
               )}
             </section>
 
-            <section className="border-2 border-edge rounded-lg bg-surface p-6">
+            <section className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
               <h2 className="mb-2 text-lg font-bold text-navy-text">
                 Client portal
               </h2>
@@ -171,7 +171,7 @@ export default async function ClientDetailPage({
                       <input type="hidden" name="id" value={client.id} />
                       <button
                         type="submit"
-                        className="border-2 border-edge rounded-lg px-4 py-2 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text"
+                        className="border border-edge rounded-lg px-4 py-2 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text"
                       >
                         Revoke access
                       </button>
@@ -213,7 +213,7 @@ export default async function ClientDetailPage({
                 <input type="hidden" name="id" value={client.id} />
                 <button
                   type="submit"
-                  className="rounded-md border-2 border-danger px-4 py-2 text-sm font-bold text-danger transition hover:bg-danger hover:text-white"
+                  className="rounded-md border border-edge-strong px-4 py-2 text-sm font-bold text-danger transition hover:bg-danger/10 bg-surface shadow-sm"
                 >
                   Archive client
                 </button>

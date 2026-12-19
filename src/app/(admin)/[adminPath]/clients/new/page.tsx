@@ -64,7 +64,7 @@ export default async function NewClientPage({
           </section>
         ) : null}
 
-        <div className="border-2 border-edge rounded-lg bg-surface p-6">
+        <div className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
           <ClientForm fromLead={fromLead} />
         </div>
 </AdminShell>

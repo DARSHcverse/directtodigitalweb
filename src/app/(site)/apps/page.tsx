@@ -145,7 +145,7 @@ export default function AppsPage() {
               <article
                 key={service.slug}
                 id={service.slug}
-                className="scroll-mt-24 rounded-lg border-2 border-edge bg-surface p-8"
+                className="scroll-mt-24 rounded-lg border border-edge bg-surface p-8 shadow-sm"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-2xl font-bold text-navy-text">{service.name}</h3>
@@ -196,7 +196,7 @@ export default function AppsPage() {
           >
             Any business, or anyone with an idea
           </h2>
-          <div className="grid gap-px overflow-hidden rounded-lg border-2 border-edge bg-edge md:grid-cols-3">
+          <div className="grid gap-px overflow-hidden rounded-lg border border-edge bg-edge md:grid-cols-3">
             {audiences.map((a) => (
               <article key={a.title} className="bg-bg p-7">
                 <h3 className="text-lg font-bold text-navy-text">{a.title}</h3>
@@ -236,7 +236,7 @@ export default function AppsPage() {
           </h2>
           <div className="grid max-w-[48rem] gap-3">
             {faqs.map((faq) => (
-              <details key={faq.question} className="group rounded-lg border-2 border-edge bg-surface p-5 open:border-navy">
+              <details key={faq.question} className="group rounded-lg border border-edge bg-surface p-5 open:border-navy shadow-sm">
                 <summary className="cursor-pointer list-none font-bold text-navy-text">
                   {faq.question}
                 </summary>
@@ -245,7 +245,7 @@ export default function AppsPage() {
             ))}
           </div>
 
-          <div className="mt-14 flex flex-col gap-4 rounded-lg border-2 border-navy bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-14 flex flex-col gap-4 rounded-lg border border-edge bg-surface p-6 sm:flex-row sm:items-center sm:justify-between shadow-sm">
             <p className="text-lg font-bold text-navy-text">
               Got an idea? A first call costs nothing.
             </p>
@@ -255,7 +255,7 @@ export default function AppsPage() {
               </ButtonLink>
               <a
                 href={telHref}
-                className="inline-flex items-center justify-center rounded-md border-2 border-navy px-6 py-3.5 text-sm font-bold text-navy-text no-underline transition hover:bg-navy hover:text-white"
+                className="inline-flex items-center justify-center rounded-md border border-edge-strong px-6 py-3.5 text-sm font-bold text-navy-text no-underline transition bg-surface shadow-sm hover:bg-surface-2"
               >
                 Call {site.phone.display}
               </a>

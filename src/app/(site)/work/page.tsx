@@ -76,7 +76,7 @@ export default function WorkPage() {
         <Container>
 
           {projects.length === 0 ? (
-            <div className="border-2 border-edge rounded-lg bg-surface p-10 text-center">
+            <div className="border border-edge rounded-lg bg-surface p-10 text-center shadow-sm">
               <h2 className="mb-3 text-xl font-bold text-navy-text">
                 Case studies coming soon
               </h2>

@@ -115,7 +115,7 @@ export default function HomePage() {
                   </ButtonLink>
                   <a
                     href={telHref}
-                    className="lift inline-flex min-h-12 items-center rounded-full border-2 border-white px-6 font-bold text-white no-underline hover:bg-white hover:text-navy-deep"
+                    className="lift inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 font-bold text-white no-underline hover:bg-white hover:text-navy-deep"
                   >
                     Call {site.phone.display}
                   </a>
@@ -144,7 +144,7 @@ export default function HomePage() {
             {paths.map((path, i) => (
               <article
                 key={path.label}
-                className="sweep flex flex-col rounded-lg border-2 border-edge bg-surface p-7"
+                className="sweep flex flex-col rounded-lg border border-edge bg-surface p-7 shadow-sm"
               >
                 <p className="font-mono text-sm text-amber-deep">
                   {String(i + 1).padStart(2, "0")} / {path.label}
@@ -171,7 +171,7 @@ export default function HomePage() {
                 <div className="mt-auto pt-7">
                   <Link
                     href={path.href}
-                    className="lift inline-flex min-h-12 items-center rounded-full border-2 border-navy-text px-5 font-bold text-navy-text no-underline"
+                    className="lift inline-flex min-h-12 items-center rounded-full border border-edge-strong bg-surface px-5 font-bold text-navy-text no-underline shadow-sm hover:bg-surface-2"
                   >
                     {path.cta} →
                   </Link>
@@ -201,7 +201,7 @@ export default function HomePage() {
               See all prices →
             </Link>
           </div>
-          <div className="grid gap-px overflow-hidden rounded-lg border-2 border-edge bg-edge sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-px overflow-hidden rounded-lg border border-edge bg-edge sm:grid-cols-2 lg:grid-cols-3">
             {serviceCatalogue.map((service) => (
               <Link
                 key={service.slug}

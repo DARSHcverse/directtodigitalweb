@@ -21,7 +21,7 @@ function Field({
       defaultValue={value}
       disabled={pending}
       onChange={(e) => e.currentTarget.form?.requestSubmit()}
-      className="min-h-11 w-full min-w-0 rounded-lg border border-edge bg-surface px-2 text-base font-semibold text-navy-text outline-none focus:border-navy disabled:opacity-60 md:text-sm"
+      className="min-h-11 w-full min-w-0 rounded-lg border border-edge bg-surface px-2 text-base font-semibold text-navy-text outline-none focus:border-navy disabled:opacity-60 md:text-sm focus:ring-3 focus:ring-accent-ring"
     >
       {options.map((o) => (
         <option key={o.value} value={o.value}>

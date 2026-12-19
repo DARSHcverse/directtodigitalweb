@@ -121,13 +121,13 @@ export default async function GuidePage({
 
             {/* Who wrote it. A named author with a face is what separates
                 a guide worth trusting from content-farm filler. */}
-            <aside className="mt-12 flex items-center gap-4 rounded-lg border-2 border-edge bg-surface p-5">
+            <aside className="mt-12 flex items-center gap-4 rounded-lg border border-edge bg-surface p-5 shadow-sm">
               <Image
                 src="/shan.webp"
                 alt={`${site.founder}, who runs ${site.name}`}
                 width={64}
                 height={80}
-                className="h-20 w-16 shrink-0 rounded-lg border-2 border-navy object-cover"
+                className="h-20 w-16 shrink-0 rounded-lg border border-edge object-cover shadow-sm"
               />
               <p className="text-sm leading-relaxed text-muted">
                 <span className="block font-bold text-navy-text">Written by Shan</span>
@@ -146,7 +146,7 @@ export default async function GuidePage({
                   <li>
                     <Link
                       href={`/for/${trade.slug}`}
-                      className="block rounded-lg border-2 border-edge bg-surface p-4 font-semibold text-navy-text no-underline hover:border-navy"
+                      className="block rounded-lg border border-edge bg-surface p-4 font-semibold text-navy-text no-underline hover:border-edge-strong shadow-sm hover:shadow-md"
                     >
                       {trade.heading} →
                     </Link>
@@ -155,7 +155,7 @@ export default async function GuidePage({
                   <li>
                     <Link
                       href="/pricing"
-                      className="block rounded-lg border-2 border-edge bg-surface p-4 font-semibold text-navy-text no-underline hover:border-navy"
+                      className="block rounded-lg border border-edge bg-surface p-4 font-semibold text-navy-text no-underline hover:border-edge-strong shadow-sm hover:shadow-md"
                     >
                       What a site costs with me →
                     </Link>
@@ -165,7 +165,7 @@ export default async function GuidePage({
                   <li key={g.slug}>
                     <Link
                       href={`/guides/${g.slug}`}
-                      className="block rounded-lg border-2 border-edge bg-surface p-4 font-semibold text-navy-text no-underline hover:border-navy"
+                      className="block rounded-lg border border-edge bg-surface p-4 font-semibold text-navy-text no-underline hover:border-edge-strong shadow-sm hover:shadow-md"
                     >
                       {g.title} →
                     </Link>

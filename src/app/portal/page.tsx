@@ -45,7 +45,7 @@ export default async function PortalHome() {
           </h2>
 
           {projects.length === 0 ? (
-            <div className="border-2 border-edge rounded-lg bg-surface p-8 text-center">
+            <div className="border border-edge rounded-lg bg-surface p-8 text-center shadow-sm">
               <p className="text-muted">
                 Nothing here yet. It will appear once your project starts.
               </p>
@@ -56,7 +56,7 @@ export default async function PortalHome() {
                 <Link
                   key={p.id}
                   href={`/portal/projects/${p.id}`}
-                  className="block border-2 border-edge rounded-lg bg-surface p-5 no-underline transition hover:border-navy"
+                  className="block border border-edge rounded-lg bg-surface p-5 no-underline transition hover:border-edge-strong shadow-sm hover:shadow-md"
                 >
                   <div className="flex flex-wrap items-center gap-3">
                     <h3 className="text-lg font-bold text-navy-text">{p.title}</h3>
@@ -91,7 +91,7 @@ export default async function PortalHome() {
           </h2>
 
           {invoices.length === 0 ? (
-            <div className="border-2 border-edge rounded-lg bg-surface p-8 text-center">
+            <div className="border border-edge rounded-lg bg-surface p-8 text-center shadow-sm">
               <p className="text-muted">No invoices yet.</p>
             </div>
           ) : (
@@ -118,7 +118,7 @@ export default async function PortalHome() {
                     <Link
                       key={inv.id}
                       href={`/portal/invoices/${inv.id}`}
-                      className="flex flex-wrap items-center justify-between gap-4 border-2 border-edge rounded-lg bg-surface p-5 no-underline transition hover:border-navy"
+                      className="flex flex-wrap items-center justify-between gap-4 border border-edge rounded-lg bg-surface p-5 no-underline transition hover:border-edge-strong shadow-sm hover:shadow-md"
                     >
                       <div>
                         <p className="font-bold text-navy-text">

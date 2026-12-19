@@ -20,7 +20,7 @@ export function MeetShan() {
             alt={`${site.founder}, who runs ${site.name}`}
             width={80}
             height={100}
-            className="h-20 w-16 shrink-0 rounded-lg border-2 border-navy object-cover"
+            className="h-20 w-16 shrink-0 rounded-lg border border-edge object-cover shadow-sm"
           />
           <div className="flex-1">
             <h2 id="meet-shan" className="text-lg font-bold text-navy-text">
@@ -36,7 +36,7 @@ export function MeetShan() {
           </div>
           <a
             href={telHref}
-            className="shrink-0 rounded-md border-2 border-navy px-5 py-3 text-sm font-bold whitespace-nowrap text-navy-text no-underline transition hover:bg-navy hover:text-white"
+            className="shrink-0 rounded-md border border-edge-strong px-5 py-3 text-sm font-bold whitespace-nowrap text-navy-text no-underline transition bg-surface shadow-sm hover:bg-surface-2"
           >
             {site.phone.display}
           </a>

@@ -66,7 +66,7 @@ export default function AboutPage() {
               <div className="mb-10 flex flex-wrap gap-3">
                 <a
                   href={telHref}
-                  className="rounded-md border-2 border-navy bg-navy px-5 py-3 text-sm font-bold text-white no-underline transition hover:bg-navy-deep"
+                  className="rounded-md border border-transparent bg-navy px-5 py-3 text-sm font-bold text-white no-underline transition hover:bg-navy-deep"
                 >
                   Call {site.phone.display}
                 </a>
@@ -79,7 +79,7 @@ export default function AboutPage() {
               width={240}
               height={300}
               priority
-              className="h-auto w-40 shrink-0 rounded-lg border-2 border-navy object-cover sm:w-52"
+              className="h-auto w-40 shrink-0 rounded-lg border border-edge object-cover sm:w-52 shadow-sm"
             />
           </div>
         </Container>
@@ -128,7 +128,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <aside className="h-fit border-2 border-edge rounded-lg bg-surface p-8">
+            <aside className="h-fit border border-edge rounded-lg bg-surface p-8 shadow-sm">
               <h2 className="mb-6 text-sm font-semibold tracking-widest text-amber-deep uppercase">
                 At a glance
               </h2>

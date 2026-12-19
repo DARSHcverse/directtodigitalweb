@@ -9,7 +9,7 @@ import {
 const initial: PasswordState = { error: null, success: null };
 
 const field =
-  "border border-edge rounded-lg bg-surface px-4 py-3 text-ink outline-none transition focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)]";
+  "border border-edge rounded-lg bg-surface px-4 py-3 text-ink outline-none transition focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)] focus:ring-3 focus:ring-accent-ring";
 
 export function PasswordForm() {
   const [state, action, pending] = useActionState(changePassword, initial);

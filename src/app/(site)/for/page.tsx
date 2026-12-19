@@ -63,7 +63,7 @@ export default function ForIndexPage() {
                   <Link
                     key={landing.slug}
                     href={`/for/${landing.slug}`}
-                    className="group flex flex-col rounded-lg border-2 border-edge bg-surface p-6 no-underline transition duration-300 hover:-translate-y-1 hover:border-navy"
+                    className="group flex flex-col rounded-lg border border-edge bg-surface p-6 no-underline transition duration-300 hover:-translate-y-1 hover:border-edge-strong shadow-sm hover:shadow-md"
                   >
                     <h3 className="text-lg font-bold text-navy-text">{landing.heading}</h3>
                     <p className="mt-2 flex-1 text-sm text-muted">{landing.audience}</p>
@@ -77,7 +77,7 @@ export default function ForIndexPage() {
           );
         })}
 
-        <section className="flex flex-col gap-4 rounded-lg border-2 border-navy bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+        <section className="flex flex-col gap-4 rounded-lg border border-edge bg-surface p-6 sm:flex-row sm:items-center sm:justify-between shadow-sm">
           <div>
             <h2 className="text-lg font-bold text-navy-text">Need an app rather than a website?</h2>
             <p className="mt-1 text-muted">

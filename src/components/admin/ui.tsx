@@ -106,7 +106,7 @@ export function EmptyState({
   action?: { href: string; label: string };
 }) {
   return (
-    <div className="rounded-xl border border-edge bg-surface p-8 text-center sm:p-10">
+    <div className="rounded-xl border border-edge bg-surface p-8 text-center sm:p-10 shadow-sm">
       <p className="text-lg font-bold text-navy-text">{title}</p>
       <p className="mx-auto mt-2 max-w-[420px] leading-relaxed text-muted">
         {body}
@@ -209,7 +209,7 @@ export function RowLink({
   return (
     <Link
       href={href}
-      className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-edge bg-surface p-4 no-underline transition hover:border-navy sm:p-5"
+      className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-edge bg-surface p-4 no-underline transition hover:border-edge-strong sm:p-5 shadow-sm hover:shadow-md"
     >
       {children}
     </Link>
@@ -226,7 +226,7 @@ export function StatTile({
   tone?: "navy" | "danger" | "success";
 }) {
   return (
-    <div className="min-w-36 flex-1 rounded-xl border border-edge bg-surface p-4">
+    <div className="min-w-36 flex-1 rounded-xl border border-edge bg-surface p-4 shadow-sm">
       <p className="text-sm text-muted">
         {label}
       </p>

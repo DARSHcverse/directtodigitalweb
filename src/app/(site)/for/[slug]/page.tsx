@@ -97,7 +97,7 @@ export default async function LandingPage({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="mx-auto max-w-sm overflow-hidden rounded-lg border-2 border-navy bg-surface">
+              <div className="mx-auto max-w-sm overflow-hidden rounded-lg border border-edge bg-surface shadow-sm">
                 <div className="flex items-center justify-between border-b border-edge bg-bg px-5 py-3">
                   <span className="text-xs font-bold tracking-[0.2em] text-white/70 uppercase">
                     What you get
@@ -178,7 +178,7 @@ export default async function LandingPage({
               {landing.solutions.map((solution) => (
                 <article
                   key={solution.title}
-                  className="border-2 border-edge rounded-lg bg-surface p-6 transition duration-300 hover:border-navy"
+                  className="border border-edge rounded-lg bg-surface p-6 transition duration-300 hover:border-edge-strong shadow-sm hover:shadow-md"
                 >
                   <h3 className="mb-3 text-lg font-semibold">
                     {solution.title}
@@ -190,7 +190,7 @@ export default async function LandingPage({
 
             {/* Mid-page next step. The page persuades in the middle, and the
                 only buttons were at the top and the bottom. */}
-            <div className="mt-10 flex flex-col gap-4 rounded-lg border-2 border-navy bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-10 flex flex-col gap-4 rounded-lg border border-edge bg-surface p-6 sm:flex-row sm:items-center sm:justify-between shadow-sm">
               <p className="text-lg font-bold text-navy-text">
                 {landing.tradeParam
                   ? `${/^[aeiou]/i.test(landing.tradeParam) ? "An" : "A"} ${landing.tradeParam} site like this`
@@ -203,7 +203,7 @@ export default async function LandingPage({
                 </ButtonLink>
                 <a
                   href={telHref}
-                  className="inline-flex items-center justify-center rounded-md border-2 border-navy px-6 py-3.5 text-sm font-bold tracking-wide text-navy-text no-underline transition hover:bg-navy hover:text-white"
+                  className="inline-flex items-center justify-center rounded-md border border-edge-strong px-6 py-3.5 text-sm font-bold tracking-wide text-navy-text no-underline transition bg-surface shadow-sm hover:bg-surface-2"
                 >
                   Call {site.phone.display}
                 </a>
@@ -292,7 +292,7 @@ export default async function LandingPage({
               {landing.faqs.map((faq) => (
                 <details
                   key={faq.question}
-                  className="group border-2 border-edge rounded-lg bg-surface p-6 transition hover:border-navy"
+                  className="group border border-edge rounded-lg bg-surface p-6 transition hover:border-edge-strong shadow-sm hover:shadow-md"
                 >
                   <summary className="cursor-pointer list-none text-lg font-semibold marker:content-none">
                     <span className="flex items-center justify-between gap-4">

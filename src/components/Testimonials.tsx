@@ -12,7 +12,7 @@ export function Testimonials() {
         {testimonials.map((item) => (
           <figure
             key={item.author}
-            className="mb-6 break-inside-avoid rounded-lg border-2 border-edge bg-surface p-8"
+            className="mb-6 break-inside-avoid rounded-lg border border-edge bg-surface p-8 shadow-sm"
           >
             <span aria-hidden="true" className="text-4xl leading-none text-amber-deep">
               &ldquo;

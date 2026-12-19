@@ -291,7 +291,7 @@ export function DataTable<T>({
                   type="button"
                   onClick={() => table.previousPage()}
                   disabled={!table.getCanPreviousPage()}
-                  className="min-h-11 rounded-full border border-edge bg-surface px-4 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text disabled:pointer-events-none disabled:opacity-40"
+                  className="min-h-11 rounded-full border border-edge bg-surface px-4 text-sm font-bold text-muted transition hover:border-edge-strong hover:text-navy-text disabled:pointer-events-none disabled:opacity-40 shadow-sm hover:shadow-md"
                 >
                   Previous
                 </button>
@@ -302,7 +302,7 @@ export function DataTable<T>({
                   type="button"
                   onClick={() => table.nextPage()}
                   disabled={!table.getCanNextPage()}
-                  className="min-h-11 rounded-full border border-edge bg-surface px-4 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text disabled:pointer-events-none disabled:opacity-40"
+                  className="min-h-11 rounded-full border border-edge bg-surface px-4 text-sm font-bold text-muted transition hover:border-edge-strong hover:text-navy-text disabled:pointer-events-none disabled:opacity-40 shadow-sm hover:shadow-md"
                 >
                   Next
                 </button>

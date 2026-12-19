@@ -32,7 +32,7 @@ export default async function NewProjectPage({
         </p>
 
         {clients.length === 0 ? (
-          <div className="border-2 border-edge rounded-lg bg-surface p-8 text-center">
+          <div className="border border-edge rounded-lg bg-surface p-8 text-center shadow-sm">
             <p className="font-bold text-navy-text">Add a client first</p>
             <p className="mt-2 text-sm text-muted">
               A project has to belong to someone.
@@ -45,7 +45,7 @@ export default async function NewProjectPage({
             </Link>
           </div>
         ) : (
-          <div className="border-2 border-edge rounded-lg bg-surface p-6">
+          <div className="border border-edge rounded-lg bg-surface p-6 shadow-sm">
             <ProjectForm clients={clients} presetClientId={client} />
           </div>
         )}

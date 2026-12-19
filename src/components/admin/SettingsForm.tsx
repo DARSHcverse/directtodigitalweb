@@ -10,7 +10,7 @@ import type { BusinessSettings } from "@/lib/db/types";
 const initial: SettingsState = { error: null, success: null };
 
 const field =
-  "w-full border border-edge rounded-lg bg-surface px-4 py-3 text-ink outline-none transition focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)]";
+  "w-full border border-edge rounded-lg bg-surface px-4 py-3 text-ink outline-none transition focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)] focus:ring-3 focus:ring-accent-ring";
 const label = "mb-2 block text-sm font-medium text-muted";
 
 export function SettingsForm({ settings }: { settings: BusinessSettings }) {

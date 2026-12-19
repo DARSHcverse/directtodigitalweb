@@ -32,7 +32,7 @@ export function InvoiceDocument({
   const isDraft = invoice.status === "draft";
 
   return (
-    <article className="invoice-print rounded-lg border-2 border-navy bg-surface p-8 print:border-0 print:p-0">
+    <article className="invoice-print rounded-lg border border-edge bg-surface p-8 print:border-0 print:p-0 shadow-sm">
       {isDraft ? (
         <p className="mb-6 border-l-4 border-amber bg-bg px-4 py-2 text-sm font-bold text-navy-text print:hidden">
           DRAFT — not yet issued, and has no invoice number.
@@ -171,7 +171,7 @@ export function InvoiceDocument({
         </dl>
       </div>
 
-      <section className="rounded-xl border-2 border-navy p-5">
+      <section className="rounded-xl border border-edge p-5 shadow-sm">
         <p className="mb-3 text-xs font-bold tracking-[0.2em] text-navy-text uppercase">
           How to pay — bank transfer
         </p>

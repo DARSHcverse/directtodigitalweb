@@ -39,7 +39,7 @@ export default function ContactPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <a
               href={telHref}
-              className="rounded-lg border-2 border-navy bg-surface p-5 no-underline transition hover:border-amber"
+              className="rounded-lg border border-edge bg-surface p-5 no-underline transition hover:border-amber shadow-sm hover:shadow-md"
             >
               <p className="text-xs font-bold tracking-[0.18em] text-muted uppercase">Call</p>
               <p className="mt-1 text-xl font-bold text-navy-text">{site.phone.display}</p>
@@ -47,7 +47,7 @@ export default function ContactPage() {
             </a>
             <a
               href={`mailto:${site.contactEmail}`}
-              className="rounded-lg border-2 border-navy bg-surface p-5 no-underline transition hover:border-amber"
+              className="rounded-lg border border-edge bg-surface p-5 no-underline transition hover:border-amber shadow-sm hover:shadow-md"
             >
               <p className="text-xs font-bold tracking-[0.18em] text-muted uppercase">Email</p>
               <p className="mt-1 text-lg font-bold break-all text-navy-text">{site.contactEmail}</p>

@@ -68,7 +68,7 @@ export default async function PortalProjectPage({
 
         <section
           aria-labelledby="progress"
-          className="mb-8 border-2 border-navy rounded-lg bg-surface p-6"
+          className="mb-8 border border-edge rounded-lg bg-surface p-6 shadow-sm"
         >
           <h2
             id="progress"
@@ -135,7 +135,7 @@ export default async function PortalProjectPage({
 
         <section
           aria-labelledby="brief"
-          className="mb-8 border-2 border-edge rounded-lg bg-surface p-6"
+          className="mb-8 border border-edge rounded-lg bg-surface p-6 shadow-sm"
         >
           <h2 id="brief" className="mb-1 text-xl font-bold text-navy-text">
             About your business
@@ -173,7 +173,7 @@ export default async function PortalProjectPage({
 
         <section
           aria-labelledby="messages"
-          className="border-2 border-edge rounded-lg bg-surface p-6"
+          className="border border-edge rounded-lg bg-surface p-6 shadow-sm"
         >
           <h2 id="messages" className="mb-1 text-xl font-bold text-navy-text">
             Messages

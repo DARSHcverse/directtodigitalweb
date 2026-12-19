@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 /**
- * Trade Web Co design system.
+ * Design system: "liquid glass" (see DESIGN.md), in the brand's own colours.
  *
- * Deliberately structural rather than decorative: hard rules, flat planes and
- * a blueprint grid, not soft shadows and glassmorphism. Trades read drawings
- * and spec sheets, not dashboards — and it keeps us visually distinct from
- * every template-built competitor.
+ * Calm neutral surfaces, hairline borders and soft, wide shadows do the
+ * structure. Navy is the single accent (selection, focus, emphasis); amber is
+ * kept for the one action that matters on each screen. Glass is used on only
+ * a handful of floating controls, never on cards or body text.
  */
 @theme {
   --color-navy: #0f2a47;
@@ -15,13 +15,22 @@
   --color-amber: #f5a623;
   --color-amber-deep: #d98b0f;
 
-  --color-bg: #fbfbf9;
+  --color-bg: #f7f7f8;
   --color-surface: #ffffff;
-  --color-edge: #e3e6ea;
-  --color-rule: #0f2a47;
+  --color-surface-2: #f4f4f6;
+  --color-surface-3: #ebebee;
+  --color-edge: rgb(16 18 27 / 0.09);
+  --color-edge-strong: rgb(16 18 27 / 0.15);
+  --color-rule: rgb(16 18 27 / 0.15);
 
-  --color-ink: #10151c;
-  --color-muted: #59636f;
+  --color-ink: #121318;
+  --color-muted: #4b4e58;
+  /* Third text tone for meta and captions; at least 4.5:1 on every surface. */
+  --color-faint: #666973;
+
+  /* Navy accent washes: selected rows, focus rings. */
+  --color-accent-soft: rgb(15 42 71 / 0.08);
+  --color-accent-ring: rgb(15 42 71 / 0.24);
 
   /* Heading ink. Identical to navy in light mode; diverges on dark, where a
      fill colour would be far too dark to read as text. */
@@ -37,9 +46,19 @@
   /* Moderate radius, not pills. Enough to read as current; restrained enough
      that the structural feel survives. Panels, inputs and buttons all share
      --radius-md so nothing drifts apart. */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.375rem;
+
+  /* Low, wide shadows: depth without outlines. */
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-md: 0 1px 2px rgb(16 24 40 / 0.04), 0 6px 20px rgb(16 24 40 / 0.06);
+  --shadow-lg: 0 2px 6px rgb(16 24 40 / 0.06), 0 24px 60px rgb(16 24 40 / 0.14);
+
+  /* One motion personality: a soft overshoot, then settle. */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-calm: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, monospace;
@@ -85,21 +104,30 @@
  * filled navy button is the same colour in both modes — which is also why the
  * 96 `text-white` labels sitting on those fills need no dark variant.
  *
- * The dark surfaces are warm-shifted blue-greys rather than pure grey, so they
- * sit in the same family as the navy instead of fighting it. `--color-navy`
+ * The dark surfaces are near-black with a slight navy cast, so they sit in
+ * the same family as the brand instead of reading as neutral grey. `--color-navy`
  * itself lifts slightly: at #0f2a47 a navy button is nearly invisible against
  * a dark page, so on dark it becomes the lighter `navy-soft` value and
  * `navy-deep` inverts to stay the *hover* direction rather than collapsing.
  */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-bg: #0e141c;
-    --color-surface: #161e29;
-    --color-edge: #2a3645;
-    --color-rule: #3c4a5c;
+    --color-bg: #0b0e13;
+    --color-surface: #141922;
+    --color-surface-2: #1a2029;
+    --color-surface-3: #242b36;
+    --color-edge: rgb(255 255 255 / 0.08);
+    --color-edge-strong: rgb(255 255 255 / 0.15);
+    --color-rule: rgb(255 255 255 / 0.15);
 
-    --color-ink: #e8edf3;
-    --color-muted: #9aa8b8;
+    --color-ink: #ecedf0;
+    --color-muted: #b6bcc6;
+    --color-faint: #97a0ad;
+    --color-accent-soft: rgb(157 188 227 / 0.14);
+    --color-accent-ring: rgb(157 188 227 / 0.36);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px rgb(0 0 0 / 0.35);
+    --shadow-lg: 0 2px 8px rgb(0 0 0 / 0.5), 0 30px 70px rgb(0 0 0 / 0.6);
 
     /* Navy lifts so it still reads as a filled control on a dark page, and
        the deep/soft pair swaps direction so hover still moves toward light. */
@@ -122,12 +150,21 @@
 
 /* Same palette when a theme is pinned explicitly, regardless of the OS. */
 :root[data-theme="dark"] {
-  --color-bg: #0e141c;
-  --color-surface: #161e29;
-  --color-edge: #2a3645;
-  --color-rule: #3c4a5c;
-  --color-ink: #e8edf3;
-  --color-muted: #9aa8b8;
+  --color-bg: #0b0e13;
+  --color-surface: #141922;
+  --color-surface-2: #1a2029;
+  --color-surface-3: #242b36;
+  --color-edge: rgb(255 255 255 / 0.08);
+  --color-edge-strong: rgb(255 255 255 / 0.15);
+  --color-rule: rgb(255 255 255 / 0.15);
+  --color-ink: #ecedf0;
+  --color-muted: #b6bcc6;
+  --color-faint: #97a0ad;
+  --color-accent-soft: rgb(157 188 227 / 0.14);
+  --color-accent-ring: rgb(157 188 227 / 0.36);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 2px 8px rgb(0 0 0 / 0.5), 0 30px 70px rgb(0 0 0 / 0.6);
   --color-navy: #284f7c;
   --color-navy-deep: #3d6ea6;
   --color-navy-soft: #24476f;
@@ -153,8 +190,17 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-navy);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-navy-text);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent-ring);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-edge-strong) transparent;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -178,10 +224,16 @@
   .surface-navy {
     --color-bg: #0f2a47;
     --color-surface: #18385a;
-    --color-edge: #36516f;
-    --color-rule: #36516f;
+    --color-surface-2: #1d4068;
+    --color-surface-3: #244a74;
+    --color-edge: rgb(255 255 255 / 0.14);
+    --color-edge-strong: rgb(255 255 255 / 0.24);
+    --color-rule: rgb(255 255 255 / 0.18);
     --color-ink: #ffffff;
     --color-muted: #d7e1ec;
+    --color-faint: #b9c8d9;
+    --color-accent-soft: rgb(255 255 255 / 0.1);
+    --color-accent-ring: rgb(255 255 255 / 0.32);
     --color-navy: #3f5f82;
     --color-navy-deep: #4d6f95;
     --color-navy-text: #ffffff;
@@ -442,4 +494,90 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+}
+
+/**
+ * Segmented control with a glass lens (DESIGN.md UI C). The options are equal
+ * columns, so the lens moves with a transform alone: no measuring, no JS.
+ * --seg-i is the chosen option's index, set inline by the component.
+ */
+.seg-lens-group {
+  --seg-pad: 3px;
+  --seg-gap: 2px;
+  position: relative;
+  isolation: isolate;
+  gap: var(--seg-gap);
+  padding: var(--seg-pad);
+  border-radius: 0.75rem;
+  background: var(--color-surface-3);
+  border: 1px solid var(--color-edge);
+}
+
+.seg-lens {
+  position: absolute;
+  top: var(--seg-pad);
+  bottom: var(--seg-pad);
+  left: var(--seg-pad);
+  width: calc((100% - 2 * var(--seg-pad) - 2 * var(--seg-gap)) / 3);
+  border-radius: 0.5rem;
+  pointer-events: none;
+  background:
+    radial-gradient(130% 100% at 30% 0%, rgb(255 255 255 / 0.85), transparent 60%),
+    var(--color-surface);
+  box-shadow: var(--shadow-sm), inset 0 0 0 0.5px var(--color-edge-strong);
+  transform: translateX(calc(var(--seg-i, 0) * (100% + var(--seg-gap))));
+  transition: transform 0.5s var(--ease-spring);
+}
+
+:root[data-theme="dark"] .seg-lens {
+  background:
+    radial-gradient(130% 100% at 30% 0%, rgb(255 255 255 / 0.22), transparent 60%),
+    var(--color-surface);
+}
+
+/* On the navy stage the track is a faint tint and the lens a brighter chip,
+   so the chosen option reads as raised rather than sunk. */
+.surface-navy .seg-lens-group {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.surface-navy .seg-lens,
+:root[data-theme="dark"] .surface-navy .seg-lens {
+  background:
+    radial-gradient(130% 100% at 30% 0%, rgb(255 255 255 / 0.32), transparent 60%),
+    rgb(255 255 255 / 0.16);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25), inset 0 0 0 0.5px rgb(255 255 255 / 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :not(.surface-navy) > .seg-lens-group > .seg-lens {
+    background:
+      radial-gradient(130% 100% at 30% 0%, rgb(255 255 255 / 0.22), transparent 60%),
+      var(--color-surface);
+  }
+}
+
+.seg-lens-group:active .seg-lens {
+  scale: 0.96 1;
+}
+
+/**
+ * The theme-change colour wave: a blurred sweep of the brand family, white
+ * through amber to navy and back, which covers the page while the theme swaps.
+ */
+.theme-wave {
+  position: fixed;
+  inset: -20vmax;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(40px) saturate(140%);
+  background: conic-gradient(
+    from 200deg at 50% 50%,
+    #ffffff, #fff1d6, #ffd58a, #f5a623, #0f2a47, #3d6ea6, #9dbce3, #ffffff
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg-lens { transition: none; }
 }

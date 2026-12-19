@@ -36,7 +36,7 @@ export function BriefForm({
             name={f.name}
             rows={f.rows}
             defaultValue={brief?.[f.name] ?? ""}
-            className="w-full border border-edge rounded-lg bg-surface px-4 py-3 text-ink outline-none transition focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)]"
+            className="w-full border border-edge rounded-lg bg-surface px-4 py-3 text-ink outline-none transition focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)] focus:ring-3 focus:ring-accent-ring"
           />
         </div>
       ))}

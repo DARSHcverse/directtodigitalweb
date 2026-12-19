@@ -7,7 +7,7 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="rounded-full border-2 border-navy-text px-5 py-2.5 text-sm font-bold text-navy-text transition hover:bg-navy-text hover:text-bg"
+      className="rounded-full border border-edge-strong px-5 py-2.5 text-sm font-bold text-navy-text transition bg-surface shadow-sm hover:bg-surface-2"
     >
       Print / PDF
     </button>

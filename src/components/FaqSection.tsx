@@ -10,7 +10,7 @@ export function FaqSection() {
         {faqs.map((faq) => (
           <details
             key={faq.question}
-            className="group border-2 border-edge rounded-lg bg-surface p-6 transition hover:border-navy"
+            className="group border border-edge rounded-lg bg-surface p-6 transition hover:border-edge-strong shadow-sm hover:shadow-md"
           >
             <summary className="cursor-pointer list-none text-lg font-semibold marker:content-none">
               <span className="flex items-center justify-between gap-4">

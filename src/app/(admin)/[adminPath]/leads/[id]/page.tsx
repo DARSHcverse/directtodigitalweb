@@ -109,7 +109,7 @@ export default async function LeadPage({
                 name="status"
                 defaultValue={lead.status}
                 aria-label="Status"
-                className="rounded-lg border-2 border-edge bg-surface px-3 py-2 text-ink"
+                className="rounded-lg border border-edge bg-surface px-3 py-2 text-ink"
               >
                 {LEAD_STATUSES.map((s) => (
                   <option key={s} value={s}>
@@ -119,7 +119,7 @@ export default async function LeadPage({
               </select>
               <button
                 type="submit"
-                className="rounded-md border-2 border-navy px-4 py-2 text-sm font-bold text-navy-text transition hover:bg-navy hover:text-white"
+                className="rounded-md border border-edge-strong px-4 py-2 text-sm font-bold text-navy-text transition bg-surface shadow-sm hover:bg-surface-2"
               >
                 Save
               </button>
@@ -137,11 +137,11 @@ export default async function LeadPage({
                 rows={5}
                 defaultValue={lead.notes ?? ""}
                 aria-label="Notes"
-                className="resize-y rounded-lg border-2 border-edge bg-surface px-3 py-2.5 text-ink outline-none focus:border-navy"
+                className="resize-y rounded-lg border border-edge bg-surface px-3 py-2.5 text-ink outline-none focus:border-navy focus:ring-3 focus:ring-accent-ring"
               />
               <button
                 type="submit"
-                className="justify-self-start rounded-md border-2 border-navy px-4 py-2 text-sm font-bold text-navy-text transition hover:bg-navy hover:text-white"
+                className="justify-self-start rounded-md border border-edge-strong px-4 py-2 text-sm font-bold text-navy-text transition bg-surface shadow-sm hover:bg-surface-2"
               >
                 Save notes
               </button>

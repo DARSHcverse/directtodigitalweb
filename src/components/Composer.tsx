@@ -72,11 +72,11 @@ export function Composer({
         name="body"
         rows={3}
         placeholder={placeholder}
-        className="w-full border border-edge rounded-lg bg-surface px-4 py-3 text-ink outline-none transition focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)]"
+        className="w-full border border-edge rounded-lg bg-surface px-4 py-3 text-ink outline-none transition focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)] focus:ring-3 focus:ring-accent-ring"
       />
 
       <div className="flex flex-wrap items-center gap-3">
-        <label className="cursor-pointer border-2 border-edge rounded-lg px-4 py-2 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text">
+        <label className="cursor-pointer border border-edge rounded-lg px-4 py-2 text-sm font-bold text-muted transition hover:border-navy hover:text-navy-text">
           Attach PDF
           <input
             ref={fileRef}

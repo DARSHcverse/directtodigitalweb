@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const field =
-  "rounded-lg border border-edge bg-surface px-4 py-3 text-ink outline-none transition " +
+  "rounded-lg border border-edge bg-surface px-4 py-3 text-ink outline-none transition  focus:ring-3 focus:ring-accent-ring" +
   "focus:border-navy focus:shadow-[0_0_0_3px_rgb(15_42_71/0.15)]";
 
 export function FormShell({
@@ -17,7 +17,7 @@ export function FormShell({
     <form
       onSubmit={onSubmit}
       noValidate
-      className="mx-auto grid max-w-[640px] gap-5 border-2 border-edge rounded-lg bg-surface p-8"
+      className="mx-auto grid max-w-[640px] gap-5 border border-edge rounded-lg bg-surface p-8 shadow-sm"
     >
       {children}
     </form>
@@ -47,7 +47,7 @@ export function Field({
       >
         {label}
         {optional ? (
-          <span className="text-xs font-normal text-muted/70">Optional</span>
+          <span className="text-xs font-normal text-faint">Optional</span>
         ) : null}
       </label>
       {children}
@@ -163,7 +163,7 @@ export function ChoiceGroup({
       <legend className="mb-1 flex items-baseline gap-2 text-sm font-medium text-muted">
         {label}
         {optional ? (
-          <span className="text-xs font-normal text-muted/70">Optional</span>
+          <span className="text-xs font-normal text-faint">Optional</span>
         ) : null}
       </legend>
 
@@ -181,15 +181,15 @@ export function ChoiceGroup({
             <label
               key={o.value}
               className={cn(
-                "flex cursor-pointer flex-col justify-center rounded-lg border-2 px-4 py-3 transition",
+                "flex cursor-pointer flex-col justify-center rounded-lg border px-4 py-3 transition",
                 fillsLastRow && last && "sm:col-span-2",
                 twoUpOnPhone && options.length % 2 === 1 && last && "col-span-2",
                 twoUpOnPhone && columns === 3 && options.length % 3 === 2 && last && "sm:col-span-2",
                 "has-[:focus-visible]:outline has-[:focus-visible]:outline-2",
                 "has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy",
                 active
-                  ? "border-navy bg-navy text-white"
-                  : "border-edge bg-surface hover:border-navy",
+                  ? "border-navy bg-navy text-white shadow-md"
+                  : "border-edge bg-surface shadow-sm hover:border-edge-strong hover:bg-surface-2",
               )}
             >
               <input

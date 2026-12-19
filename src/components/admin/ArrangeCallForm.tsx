@@ -10,7 +10,7 @@ import { CALL_METHODS } from "@/lib/lead";
 const initial: ArrangeCallState = { error: null, sentTo: null };
 
 const input =
-  "w-full rounded-xl border border-edge bg-surface px-3 py-2.5 text-ink outline-none transition focus:border-navy";
+  "w-full rounded-xl border border-edge bg-surface px-3 py-2.5 text-ink outline-none transition focus:border-navy focus:ring-3 focus:ring-accent-ring";
 const label = "mb-1.5 block text-sm font-medium text-muted";
 
 /** Today in the UK, as YYYY-MM-DD, for the date picker's minimum. */
@@ -105,10 +105,10 @@ export function ArrangeCallForm({
             return (
               <label
                 key={m.value}
-                className={`cursor-pointer rounded-lg border-2 px-4 py-2 text-sm font-semibold transition ${
+                className={`cursor-pointer rounded-lg border px-4 py-2 text-sm font-semibold transition ${
                   method === m.value
                     ? "border-navy bg-navy text-white"
-                    : "border-edge text-navy-text hover:border-navy"
+                    : "border-edge bg-surface text-navy-text shadow-sm hover:bg-surface-2"
                 } ${disabled ? "pointer-events-none opacity-40" : ""}`}
               >
                 <input
@@ -154,7 +154,7 @@ export function ArrangeCallForm({
 
       <div>
         <label htmlFor="note" className={label}>
-          Note to them <span className="font-normal text-muted/70">Optional</span>
+          Note to them <span className="font-normal text-faint">Optional</span>
         </label>
         <textarea
           id="note"
